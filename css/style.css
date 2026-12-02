@@ -51,6 +51,7 @@ img { max-width: 100%; height: auto; border: 0; }
 .masthead .sub { font-size: 13px; margin: 0; }
 .masthead .official { font-size: 16px; margin: 0; }
 .intro { text-align: center; width: 90%; max-width: 46em; margin: 12px auto 4px; }
+.now { text-align: center; font-size: 13px; width: 90%; max-width: 46em; margin: 0 auto 6px; }
 
 /* ---- Home page directory (two centred columns, one column on phones) ---- */
 .directory {

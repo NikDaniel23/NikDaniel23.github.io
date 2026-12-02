@@ -103,6 +103,28 @@
         ul.appendChild(entryItem(items[j], { hideCategory: !!category }));
       }
     }
+    hideEmpty(lists);
+  }
+
+  /* Hide sub-headings that have no entries yet. If a whole section is empty,
+     keep one "No entries yet." line so the section doesn't look broken.
+     Headings come back on their own once an entry is added to data.js. */
+  function hideEmpty(lists) {
+    var bySection = {};
+    for (var i = 0; i < lists.length; i++) {
+      var s = lists[i].getAttribute("data-section");
+      (bySection[s] = bySection[s] || []).push(lists[i]);
+    }
+    Object.keys(bySection).forEach(function (s) {
+      var group = bySection[s];
+      var empty = group.filter(function (ul) { return !ul.querySelector("a"); });
+      var allEmpty = empty.length === group.length;
+      empty.forEach(function (ul, n) {
+        var h = ul.previousElementSibling;
+        if (h && /^H[3-6]$/.test(h.tagName)) h.hidden = true;
+        if (!(allEmpty && n === 0)) ul.hidden = true;
+      });
+    });
   }
 
   /* <span data-updated="tryhackme ctf"></span>  ->  "Updated September 2, 2026"
