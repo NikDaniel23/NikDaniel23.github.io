@@ -9,6 +9,14 @@
 (function () {
   "use strict";
 
+  /* Clickjacking guard: GitHub Pages can't send X-Frame-Options, so if
+     another site loads this page inside a frame, hide it and break out. */
+  if (window.top !== window.self) {
+    document.documentElement.style.display = "none";
+    try { window.top.location = window.self.location.href; } catch (err) { /* blocked: stay hidden */ }
+    return;
+  }
+
   var root = document.body.getAttribute("data-root") || "";
   var archive = window.ARCHIVE || [];
 
@@ -135,8 +143,9 @@
     if (!form || !out) return;
 
     var params = new URLSearchParams(window.location.search);
-    var q = (params.get("q") || "").trim();
+    var q = (params.get("q") || "").trim().slice(0, 100);
     var section = params.get("section") || "";
+    if (!SECTION_NAMES.hasOwnProperty(section)) section = "";
     form.elements.q.value = q;
     if (form.elements.section) form.elements.section.value = section;
 
