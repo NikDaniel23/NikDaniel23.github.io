@@ -21,7 +21,7 @@
   var archive = window.ARCHIVE || [];
 
   var SECTION_NAMES = {
-    "soc-journey": "SOC Analyst Learning Journey",
+    "soc-journey": "SOC Learning Log",
     "tryhackme": "TryHackMe Writeups",
     "ctf": "CTF Writeups",
     "osint": "OSINT Investigations",
