@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Me — NIK DANIEL</title>
+<meta name="description" content="About Nik Daniel, cybersecurity student at UniKL working towards a career as a SOC Analyst.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Main Directory</a> &gt; About Me</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">About Me</h1>
+
+<!-- EDIT: Replace anything in [square brackets] with your own details. -->
+
+<p>I am Nik Daniel, a cybersecurity student at Universiti Kuala Lumpur (UniKL). I am building the knowledge and practical skills needed to work in defensive security, and I use this site to keep a record of what I study, practise and investigate.</p>
+
+<h2>Background</h2>
+<p>I am currently enrolled in [programme name] at UniKL [campus], with an expected graduation in [year]. My coursework covers [e.g. networking, operating systems, secure programming, information security management]. Outside of class I practise on hands-on platforms such as TryHackMe, take part in Capture The Flag events and build small lab environments at home.</p>
+
+<h2>Areas of Interest</h2>
+<ul>
+  <li><b>Security Operations Centre (SOC) operations</b> &mdash; how analysts monitor, triage and escalate alerts, and how a SOC is organised into tiers and shifts.</li>
+  <li><b>Threat detection</b> &mdash; reading logs, writing detection logic and understanding what “normal” looks like on a network or host.</li>
+  <li><b>Incident response</b> &mdash; the lifecycle of preparation, detection and analysis, containment, eradication, recovery and lessons learned.</li>
+  <li><b>Open-source intelligence (OSINT)</b> &mdash; structured, ethical research using publicly available information.</li>
+  <li><b>Digital forensics</b> &mdash; preserving and examining evidence from disks, memory, logs and network captures.</li>
+</ul>
+
+<h2>Goal</h2>
+<p>My long-term goal is to become a SOC Analyst: to start as a Tier 1 analyst, develop into investigation and incident response work, and keep learning about detection engineering and threat intelligence along the way. Every section of this archive is a step towards that goal.</p>
+
+<h2>How This Site Is Organised</h2>
+<p>This page also lists my <a href="#skills">skills</a> and <a href="#certifications">certifications and achievements</a>. <a href="writeups.html">Writeups</a> holds my TryHackMe and CTF writeups and my dated SOC learning log. <a href="research.html">Research &amp; Projects</a> holds OSINT investigations, threat intelligence research, projects and Linux &amp; networking notes. <a href="contact.html">Contact Information</a> also lists the learning resources I recommend.</p>
+
+<hr>
+<h2 id="skills">Cybersecurity Skills</h2>
+<p>The skills and technologies below are ones I am <b>currently learning</b>. I will only change an entry's status once I have practical work on this site to show for it.</p>
+
+<p class="small"><b>Status key:</b> Learning = studying the theory and first exercises &nbsp;&middot;&nbsp; Practised = completed hands-on labs, linked as evidence &nbsp;&middot;&nbsp; Confident = applied repeatedly in labs or projects.</p>
+
+<!-- EDIT: To update a skill, change its Status cell and add a link in the Notes cell. -->
+
+<h3 id="networking">Networking</h3>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Skill</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
+  <tbody>
+    <tr><td>TCP/IP</td><td>Learning</td><td><a href="networking/network-protocols.html">Network protocols notes</a></td></tr>
+    <tr><td>DNS</td><td>Learning</td><td><a href="networking/dns-resolution.html">DNS resolution notes</a></td></tr>
+    <tr><td>HTTP/HTTPS</td><td>Learning</td><td><a href="networking/network-protocols.html#http">HTTP and TLS notes</a></td></tr>
+    <tr><td>Common network ports</td><td>Learning</td><td><a href="networking/common-ports.html">Common ports table</a></td></tr>
+    <tr><td>Network fundamentals</td><td>Learning</td><td><a href="networking/tcp-vs-udp.html">TCP vs UDP</a>, <a href="networking/troubleshooting.html">troubleshooting</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="linux">Linux</h3>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Skill</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Linux command line</td><td>Learning</td><td><a href="networking/linux-commands.html">Linux commands reference</a></td></tr>
+    <tr><td>File permissions</td><td>Learning</td><td><a href="networking/linux-filesystem.html#permissions">Permissions notes</a></td></tr>
+    <tr><td>System navigation</td><td>Learning</td><td><a href="networking/linux-filesystem.html">Linux file system</a></td></tr>
+    <tr><td>Basic administration</td><td>Learning</td><td>&mdash;</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="security">Security</h3>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Skill</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Security fundamentals</td><td>Learning</td><td>CIA triad, defence in depth, least privilege</td></tr>
+    <tr><td>Vulnerability assessment</td><td>Learning</td><td>&mdash;</td></tr>
+    <tr><td>Basic penetration testing</td><td>Learning</td><td>Lab environments only</td></tr>
+    <tr><td>OWASP Top 10</td><td>Learning</td><td><a href="https://owasp.org/www-project-top-ten/">OWASP Top 10 project</a></td></tr>
+    <tr><td>SQL injection</td><td>Learning</td><td>&mdash;</td></tr>
+    <tr><td>Cross-site scripting (XSS)</td><td>Learning</td><td>&mdash;</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="soc">SOC &amp; Blue Team</h3>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Skill</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Log analysis</td><td>Learning</td><td><a href="writeups.html#soc-journey">Learning journey</a></td></tr>
+    <tr><td>SIEM fundamentals</td><td>Learning</td><td>&mdash;</td></tr>
+    <tr><td>Incident detection</td><td>Learning</td><td>&mdash;</td></tr>
+    <tr><td>Threat intelligence</td><td>Learning</td><td><a href="research.html#threat-intel">Threat intelligence research</a></td></tr>
+    <tr><td>Incident response fundamentals</td><td>Learning</td><td>&mdash;</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="tools">Tools</h3>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Tool</th><th scope="col">Status</th><th scope="col">Used for</th></tr></thead>
+  <tbody>
+    <tr><td>Wireshark</td><td>Learning</td><td>Packet capture and protocol analysis</td></tr>
+    <tr><td>Nmap</td><td>Learning</td><td>Host discovery and port scanning (lab targets only)</td></tr>
+    <tr><td>Burp Suite</td><td>Learning</td><td>Intercepting and testing web requests</td></tr>
+    <tr><td>Linux</td><td>Learning</td><td>Daily command-line work, lab machines</td></tr>
+    <tr><td>TryHackMe</td><td>Learning</td><td><a href="writeups.html#tryhackme">Room writeups</a></td></tr>
+    <tr><td>Ollama</td><td>Learning</td><td>Running language models locally for analysis experiments</td></tr>
+  </tbody>
+</table></div>
+
+<hr>
+<h2 id="certifications">Certifications &amp; Achievements</h2>
+<div class="notice"><b>PLACEHOLDERS</b><br>Items in [square brackets] are blank slots, not claims. Fill them in only with certifications and achievements you have actually earned.</div>
+
+<!-- EDIT: Copy a <tr> row to add more items. Delete placeholder rows you don't need. -->
+
+<h3>Certifications</h3>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Certification</th><th scope="col">Issuer</th><th scope="col">Date</th><th scope="col">Credential</th></tr></thead>
+  <tbody>
+    <tr><td>[Certification name]</td><td>[Issuing body]</td><td>[Month YYYY]</td><td>[Verification link or ID]</td></tr>
+  </tbody>
+</table></div>
+<p class="small">Planned: [list certifications you are working towards and target dates].</p>
+
+<h3>Courses Completed</h3>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Course</th><th scope="col">Provider</th><th scope="col">Date</th><th scope="col">Certificate</th></tr></thead>
+  <tbody>
+    <tr><td>[Course name]</td><td>[Provider]</td><td>[Month YYYY]</td><td>[Link]</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Training Platforms</h3>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Platform</th><th scope="col">Profile</th><th scope="col">Progress</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://tryhackme.com/">TryHackMe</a></td><td>[Profile link]</td><td>[Rank, rooms completed, paths completed]</td></tr>
+    <tr><td><a href="https://www.hackthebox.com/">Hack The Box</a></td><td>[Profile link]</td><td>[Rank, machines or challenges completed]</td></tr>
+  </tbody>
+</table></div>
+
+<h3>CTF Achievements</h3>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Event</th><th scope="col">Date</th><th scope="col">Result</th></tr></thead>
+  <tbody>
+    <tr><td>[Event name]</td><td>[Month YYYY]</td><td>[Placing / award]</td></tr>
+  </tbody>
+</table></div>
+<p>Writeups: <a href="writeups.html#ctf">CTF Writeups</a>.</p>
+
+<h3>Academic Achievements</h3>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Item</th><th scope="col">Institution</th><th scope="col">Date</th></tr></thead>
+  <tbody>
+    <tr><td>[Programme name] (in progress)</td><td>Universiti Kuala Lumpur (UniKL)</td><td>[Expected graduation]</td></tr>
+    <tr><td>[Award, Dean's List, competition, etc.]</td><td>[Institution]</td><td>[Month YYYY]</td></tr>
+  </tbody>
+</table></div>
+
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="search.html">Search the Archive</a> &nbsp;|&nbsp; <a href="contact.html">Contact</a></p>
+  <p>Page last updated <span data-modified></span></p>
+</footer>
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

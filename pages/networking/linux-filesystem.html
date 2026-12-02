@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Linux File System — NIK DANIEL</title>
+<meta name="description" content="Linux directory layout, file permissions and the files an analyst checks first.">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Main Directory</a> &gt; <a href="../research.html#networking">Linux &amp; Networking</a> &gt; Linux File System</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">The Linux File System</h1>
+<p>Linux has a single directory tree starting at <code>/</code> (root). Most distributions follow the Filesystem Hierarchy Standard (FHS).</p>
+
+<h2>Main Directories</h2>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Directory</th><th scope="col">Contents</th><th scope="col">Why an analyst cares</th></tr></thead>
+  <tbody>
+    <tr><td><code>/bin</code>, <code>/usr/bin</code></td><td>User programs</td><td>Replaced binaries can hide malware</td></tr>
+    <tr><td><code>/sbin</code>, <code>/usr/sbin</code></td><td>System administration programs</td><td>&mdash;</td></tr>
+    <tr><td><code>/etc</code></td><td>System configuration</td><td>Users, services, scheduled tasks, SSH settings</td></tr>
+    <tr><td><code>/home</code></td><td>Users' home directories</td><td>Shell history, SSH keys, downloads</td></tr>
+    <tr><td><code>/root</code></td><td>Root user's home</td><td>Same, for the most privileged account</td></tr>
+    <tr><td><code>/var</code></td><td>Variable data: logs, spool, caches</td><td><code>/var/log</code> is the first stop in an investigation</td></tr>
+    <tr><td><code>/tmp</code>, <code>/var/tmp</code></td><td>Temporary files, writable by all users</td><td>A common place for attackers to drop tools</td></tr>
+    <tr><td><code>/proc</code></td><td>Virtual files describing running processes and the kernel</td><td>Live process details (<code>/proc/&lt;pid&gt;/cmdline</code>)</td></tr>
+    <tr><td><code>/dev</code></td><td>Device files</td><td>&mdash;</td></tr>
+    <tr><td><code>/opt</code></td><td>Optional third-party software</td><td>&mdash;</td></tr>
+    <tr><td><code>/boot</code></td><td>Kernel and boot loader files</td><td>&mdash;</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Important Files</h2>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">File</th><th scope="col">Purpose</th></tr></thead>
+  <tbody>
+    <tr><td><code>/etc/passwd</code></td><td>User accounts (name, UID, GID, home, shell). Readable by everyone.</td></tr>
+    <tr><td><code>/etc/shadow</code></td><td>Password hashes. Readable only by root.</td></tr>
+    <tr><td><code>/etc/group</code></td><td>Groups and members (e.g. who is in <code>sudo</code>)</td></tr>
+    <tr><td><code>/etc/sudoers</code></td><td>Who may use sudo, and for what</td></tr>
+    <tr><td><code>/etc/crontab</code>, <code>/etc/cron.*</code></td><td>Scheduled tasks &mdash; a common persistence method</td></tr>
+    <tr><td><code>/etc/ssh/sshd_config</code></td><td>SSH server settings</td></tr>
+    <tr><td><code>~/.ssh/authorized_keys</code></td><td>Keys allowed to log in as that user &mdash; check for unknown keys</td></tr>
+    <tr><td><code>~/.bash_history</code></td><td>Commands the user typed</td></tr>
+    <tr><td><code>/var/log/auth.log</code> (Debian/Ubuntu)<br><code>/var/log/secure</code> (RHEL family)</td><td>Authentication: logins, sudo, SSH</td></tr>
+    <tr><td><code>/var/log/syslog</code> or <code>/var/log/messages</code></td><td>General system messages</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="permissions">File Permissions</h2>
+<p><code>ls -l</code> shows permissions as ten characters, for example <code>-rwxr-x---</code>:</p>
+<ul>
+  <li>Character 1: file type (<code>-</code> file, <code>d</code> directory, <code>l</code> link)</li>
+  <li>Characters 2&ndash;4: owner; 5&ndash;7: group; 8&ndash;10: others</li>
+  <li><code>r</code> read (4), <code>w</code> write (2), <code>x</code> execute (1)</li>
+</ul>
+<div class="table-wrap"><table class="data">
+  <thead><tr><th scope="col">Octal</th><th scope="col">Symbolic</th><th scope="col">Typical use</th></tr></thead>
+  <tbody>
+    <tr><td>755</td><td><code>rwxr-xr-x</code></td><td>Programs and directories</td></tr>
+    <tr><td>644</td><td><code>rw-r--r--</code></td><td>Ordinary files</td></tr>
+    <tr><td>640</td><td><code>rw-r-----</code></td><td>Files only the group may read</td></tr>
+    <tr><td>600</td><td><code>rw-------</code></td><td>Private files such as SSH private keys</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Special Permissions</h3>
+<ul>
+  <li><b>SUID</b> (<code>s</code> in the owner execute position) &mdash; the program runs as its owner. SUID-root programs are a classic privilege-escalation target. Find them with:
+<pre>find / -perm -4000 -type f 2&gt;/dev/null</pre></li>
+  <li><b>SGID</b> &mdash; runs with the file's group; on directories, new files inherit the group.</li>
+  <li><b>Sticky bit</b> (<code>t</code>, e.g. on <code>/tmp</code>) &mdash; only a file's owner can delete it.</li>
+</ul>
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="../research.html#networking">Linux &amp; Networking</a> &nbsp;|&nbsp; <a href="../search.html">Search the Archive</a></p>
+  <p>Page last updated <span data-modified></span></p>
+</footer>
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script>
+</body>
+</html>

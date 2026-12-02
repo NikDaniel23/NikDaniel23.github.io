@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Protocols — NIK DANIEL</title>
+<meta name="description" content="The OSI and TCP/IP models and the network protocols that matter to defenders.">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Main Directory</a> &gt; <a href="../research.html#networking">Linux &amp; Networking</a> &gt; Network Protocols</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">Network Protocols</h1>
+
+<h2>The OSI and TCP/IP Models</h2>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">OSI layer</th><th scope="col">TCP/IP layer</th><th scope="col">Unit</th><th scope="col">Examples</th></tr></thead>
+  <tbody>
+    <tr><td>7 Application</td><td rowspan="3">Application</td><td rowspan="3">Data</td><td>HTTP, DNS, SMTP, SSH</td></tr>
+    <tr><td>6 Presentation</td><td>Encoding, TLS encryption</td></tr>
+    <tr><td>5 Session</td><td>Session setup and teardown</td></tr>
+    <tr><td>4 Transport</td><td>Transport</td><td>Segment / datagram</td><td>TCP, UDP</td></tr>
+    <tr><td>3 Network</td><td>Internet</td><td>Packet</td><td>IP, ICMP</td></tr>
+    <tr><td>2 Data link</td><td rowspan="2">Link</td><td>Frame</td><td>Ethernet, Wi-Fi, ARP</td></tr>
+    <tr><td>1 Physical</td><td>Bits</td><td>Cables, radio</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Key Protocols</h2>
+<dl>
+  <dt><b>ARP</b> (Address Resolution Protocol)</dt>
+  <dd>Finds the MAC address for an IP on the local network. Has no authentication, so it can be abused for ARP spoofing (man-in-the-middle).</dd>
+
+  <dt><b>IP</b> (Internet Protocol)</dt>
+  <dd>Addresses and routes packets between networks. IPv4 uses 32-bit addresses; IPv6 uses 128-bit addresses. Private IPv4 ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.</dd>
+
+  <dt><b>ICMP</b></dt>
+  <dd>Error and diagnostic messages, used by <code>ping</code> and <code>traceroute</code>. Unusually large or frequent ICMP traffic can indicate tunnelling or scanning.</dd>
+
+  <dt><b>TCP and UDP</b></dt>
+  <dd>The transport protocols. See <a href="tcp-vs-udp.html">TCP vs UDP</a>.</dd>
+
+  <dt><b>DNS</b></dt>
+  <dd>Translates names into IP addresses. See <a href="dns-resolution.html">DNS Resolution</a>.</dd>
+
+  <dt><b>DHCP</b></dt>
+  <dd>Automatically gives hosts an IP address, gateway and DNS server (UDP 67/68). DHCP logs map IP addresses to devices at a point in time &mdash; very useful in investigations.</dd>
+
+  <dt id="http"><b>HTTP and HTTPS</b></dt>
+  <dd>HTTP is the web's request/response protocol. A request has a method (GET, POST, PUT, DELETE), a path, headers and sometimes a body. Responses have a status code: 2xx success, 3xx redirect, 4xx client error, 5xx server error. HTTPS is HTTP inside TLS, which encrypts the traffic and authenticates the server with a certificate.</dd>
+
+  <dt><b>TLS</b></dt>
+  <dd>Provides encryption and integrity. Defenders can still see the server name (SNI) and certificate details, which help identify suspicious destinations.</dd>
+
+  <dt><b>SSH</b></dt>
+  <dd>Encrypted remote login and file transfer (TCP 22). A frequent target of password brute-force attempts.</dd>
+
+  <dt><b>SMB</b></dt>
+  <dd>Windows file and printer sharing (TCP 445). Often used for lateral movement inside networks; should never be exposed to the internet.</dd>
+
+  <dt><b>SMTP, IMAP, POP3</b></dt>
+  <dd>Sending (SMTP) and retrieving (IMAP, POP3) email. Email headers record the path a message took &mdash; see <a href="../threat-intel/phishing-email-analysis.html">phishing analysis</a>.</dd>
+</dl>
+
+<h2>The TCP Three-Way Handshake</h2>
+<pre>Client                       Server
+  |  ------ SYN ----------------&gt;  |
+  |  &lt;----- SYN-ACK -------------  |
+  |  ------ ACK ----------------&gt;  |
+  |      connection established    |</pre>
+<p>A burst of SYNs to many ports with no completed handshakes is the signature of a SYN (half-open) port scan.</p>
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="../research.html#networking">Linux &amp; Networking</a> &nbsp;|&nbsp; <a href="../search.html">Search the Archive</a></p>
+  <p>Page last updated <span data-modified></span></p>
+</footer>
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script>
+</body>
+</html>

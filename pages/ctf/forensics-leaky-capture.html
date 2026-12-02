@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaky Capture — CTF Writeup — NIK DANIEL</title>
+<meta name="description" content="CTF writeup (forensics): recovering cleartext credentials from a packet capture with Wireshark.">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Main Directory</a> &gt; <a href="../writeups.html#ctf">CTF Writeups</a> &gt; Leaky Capture</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">Leaky Capture</h1>
+
+<div class="notice"><b>EXAMPLE WRITEUP</b><br>A fictional practice challenge showing the writeup format.</div>
+
+<div class="table-wrap"><table class="data meta full">
+  <tr><th scope="row">Challenge</th><td>Leaky Capture</td></tr>
+  <tr><th scope="row">Event</th><td>[Practice CTF name]</td></tr>
+  <tr><th scope="row">Category</th><td>Forensics</td></tr>
+  <tr><th scope="row">Points</th><td>150</td></tr>
+  <tr><th scope="row">Date</th><td>2026-10-06 (example)</td></tr>
+</table></div>
+
+<h2>Challenge Description</h2>
+<p>“We captured traffic from an employee's laptop. Somebody logged in to something.” A file named <code>capture.pcap</code>.</p>
+
+<h2>Approach</h2>
+<ol>
+  <li>Opened the file in Wireshark and checked <i>Statistics &rarr; Protocol Hierarchy</i>. Most traffic was TLS, but there was some plain HTTP.</li>
+  <li>Filtered for form submissions:
+<pre>http.request.method == "POST"</pre></li>
+  <li>One POST to <code>/login.php</code> stood out. Used <i>Follow &rarr; HTTP Stream</i> to read the request body, which contained the username and password in cleartext.</li>
+  <li>The password field held the flag.</li>
+  <li>Equivalent command-line check with tshark:
+<pre>tshark -r capture.pcap -Y 'http.request.method == "POST"' -T fields -e http.file_data</pre></li>
+</ol>
+
+<h2>Flag</h2>
+<p><code>FLAG{example_only}</code></p>
+
+<h2>Screenshots</h2>
+<figure>
+  <img src="../../assets/images/screenshot-placeholder.svg" width="480" height="270" alt="Placeholder: replace with a screenshot of the followed HTTP stream in Wireshark.">
+  <figcaption>Figure 1. Followed HTTP stream showing the login form data.</figcaption>
+</figure>
+
+<h2>What I Learned</h2>
+<p>The Protocol Hierarchy view is a fast way to spot unencrypted protocols in a large capture. Any credentials sent over HTTP, FTP or Telnet can be read by anyone on the path, which is why HTTPS everywhere matters.</p>
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="../writeups.html#ctf">CTF Writeups</a> &nbsp;|&nbsp; <a href="../search.html">Search the Archive</a></p>
+  <p>Page last updated <span data-modified></span></p>
+</footer>
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script>
+</body>
+</html>

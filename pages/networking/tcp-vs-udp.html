@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCP vs UDP — NIK DANIEL</title>
+<meta name="description" content="A side-by-side comparison of TCP and UDP.">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Main Directory</a> &gt; <a href="../research.html#networking">Linux &amp; Networking</a> &gt; TCP vs UDP</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">TCP vs UDP</h1>
+<p>TCP and UDP both work at the transport layer and both use port numbers. They differ in how much they guarantee.</p>
+
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">&nbsp;</th><th scope="col">TCP</th><th scope="col">UDP</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Connection</th><td>Connection-oriented (three-way handshake)</td><td>Connectionless</td></tr>
+    <tr><th scope="row">Reliability</th><td>Acknowledgements and retransmission of lost data</td><td>No delivery guarantee</td></tr>
+    <tr><th scope="row">Ordering</th><td>Data arrives in order (sequence numbers)</td><td>No ordering</td></tr>
+    <tr><th scope="row">Flow / congestion control</th><td>Yes</td><td>No</td></tr>
+    <tr><th scope="row">Header size</th><td>20&ndash;60 bytes</td><td>8 bytes</td></tr>
+    <tr><th scope="row">Speed</th><td>More overhead</td><td>Lower overhead and latency</td></tr>
+    <tr><th scope="row">Used by</th><td>HTTP/1.1 and HTTP/2, HTTPS, SSH, SMTP, SMB, RDP</td><td>DNS queries, DHCP, NTP, SNMP, VoIP, streaming, QUIC (HTTP/3)</td></tr>
+  </tbody>
+</table></div>
+
+<h2>TCP Flags</h2>
+<div class="table-wrap"><table class="data">
+  <thead><tr><th scope="col">Flag</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>SYN</td><td>Start a connection</td></tr>
+    <tr><td>ACK</td><td>Acknowledge received data</td></tr>
+    <tr><td>FIN</td><td>Finish a connection gracefully</td></tr>
+    <tr><td>RST</td><td>Reset (abort) a connection</td></tr>
+    <tr><td>PSH</td><td>Push data to the application now</td></tr>
+    <tr><td>URG</td><td>Urgent data</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Security Notes</h2>
+<ul>
+  <li>A closed TCP port normally answers a SYN with RST; a filtered port often does not answer at all. Port scanners rely on this.</li>
+  <li>Because UDP has no handshake, source addresses are easy to spoof. This enables reflection and amplification DDoS attacks using services such as DNS and NTP.</li>
+  <li>Scanning UDP is slower and less certain, because an open UDP port may not reply.</li>
+</ul>
+
+<h2>Useful Wireshark Filters</h2>
+<pre>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0   # connection attempts
+tcp.flags.reset == 1                         # resets
+udp.port == 53                               # DNS over UDP</pre>
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="../research.html#networking">Linux &amp; Networking</a> &nbsp;|&nbsp; <a href="../search.html">Search the Archive</a></p>
+  <p>Page last updated <span data-modified></span></p>
+</footer>
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script>
+</body>
+</html>

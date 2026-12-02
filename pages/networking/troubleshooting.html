@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Troubleshooting — NIK DANIEL</title>
+<meta name="description" content="A layer-by-layer network troubleshooting checklist with Linux and Windows commands.">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Main Directory</a> &gt; <a href="../research.html#networking">Linux &amp; Networking</a> &gt; Network Troubleshooting</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">Network Troubleshooting</h1>
+<p>Work from the bottom of the stack upwards and change one thing at a time.</p>
+
+<h2>Checklist</h2>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Step</th><th scope="col">Question</th><th scope="col">Linux</th><th scope="col">Windows</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Is the interface up with an address?</td><td><code>ip a</code></td><td><code>ipconfig /all</code></td></tr>
+    <tr><td>2</td><td>Is there a default gateway?</td><td><code>ip route</code></td><td><code>route print</code></td></tr>
+    <tr><td>3</td><td>Can I reach the gateway?</td><td><code>ping -c 4 &lt;gateway&gt;</code></td><td><code>ping &lt;gateway&gt;</code></td></tr>
+    <tr><td>4</td><td>Can I reach the internet by IP?</td><td><code>ping -c 4 1.1.1.1</code></td><td><code>ping 1.1.1.1</code></td></tr>
+    <tr><td>5</td><td>Does name resolution work?</td><td><code>dig example.com</code></td><td><code>nslookup example.com</code></td></tr>
+    <tr><td>6</td><td>Where does the path break?</td><td><code>traceroute example.com</code></td><td><code>tracert example.com</code></td></tr>
+    <tr><td>7</td><td>Is the remote port open?</td><td><code>nc -zv host 443</code></td><td><code>Test-NetConnection host -Port 443</code></td></tr>
+    <tr><td>8</td><td>Does the application answer?</td><td><code>curl -I https://example.com</code></td><td><code>curl.exe -I https://example.com</code></td></tr>
+    <tr><td>9</td><td>What is listening locally?</td><td><code>ss -tulpn</code></td><td><code>netstat -ano</code></td></tr>
+    <tr><td>10</td><td>What does the traffic show?</td><td><code>sudo tcpdump -i eth0 port 53</code></td><td>Wireshark</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Reading the Results</h2>
+<ul>
+  <li><b>Address starting 169.254.</b> &mdash; the host did not get a DHCP lease.</li>
+  <li><b>Ping by IP works, by name fails</b> &mdash; a DNS problem.</li>
+  <li><b>“Connection refused”</b> &mdash; the host is reachable but nothing is listening on that port (TCP RST).</li>
+  <li><b>Timeout</b> &mdash; traffic is being dropped, often by a firewall.</li>
+  <li><b>Ping fails but the website loads</b> &mdash; ICMP is probably blocked; this is common and not a fault.</li>
+</ul>
+
+<h2>Security Angle</h2>
+<p>The same tools are used during investigations: <code>ss</code> and <code>netstat</code> reveal unexpected listening services or outbound connections from a compromised host, and <code>tcpdump</code> captures evidence for later analysis.</p>
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="../research.html#networking">Linux &amp; Networking</a> &nbsp;|&nbsp; <a href="../search.html">Search the Archive</a></p>
+  <p>Page last updated <span data-modified></span></p>
+</footer>
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script>
+</body>
+</html>

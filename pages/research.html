@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research &amp; Projects — NIK DANIEL</title>
+<meta name="description" content="OSINT investigations, threat intelligence research, projects and Linux and networking notes by Nik Daniel.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Main Directory</a> &gt; Research &amp; Projects</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">Research &amp; Projects</h1>
+
+<p class="center small">
+  <a href="#osint">OSINT Investigations</a> &middot;
+  <a href="#threat-intel">Threat Intelligence Research</a> &middot;
+  <a href="#projects">Cybersecurity Projects</a> &middot;
+  <a href="#networking">Linux &amp; Networking</a>
+</p>
+
+<!-- ===================================================================== -->
+<h2 id="osint">OSINT Investigations</h2>
+
+<p>An archive of open-source intelligence (OSINT) investigations. Each report records the objective, the starting information, the method, the tools, the findings with their sources, and a conclusion, so that the work can be checked and repeated.</p>
+
+<div class="notice"><b>RESPONSIBLE DISCLOSURE AND ETHICAL RESEARCH</b><br>
+All investigations here are training exercises, CTF challenges, or research on organisations and infrastructure using information that is already public. I do not investigate private individuals, I do not access systems or accounts without authorisation, and I do not publish personal data. Where research uncovers a security weakness, it is reported privately to the owner or the relevant CERT (for Malaysia, <a href="https://www.mycert.org.my/">MyCERT</a>) and only written up after it has been fixed. See the full <a href="disclaimer.html">Legal &amp; Ethical Disclaimer</a>.</div>
+
+<!--
+  HOW TO ADD AN INVESTIGATION
+  1. Copy pages/osint/_template.html to pages/osint/<short-name>.html
+  2. Add one entry to js/data.js with section: "osint", category: "Investigation"
+-->
+
+<h3>Investigation Reports</h3>
+<ul class="entry-list" data-section="osint"><li><i>Enable JavaScript to see this list.</i></li></ul>
+
+<h3>Standard Method</h3>
+<ol>
+  <li><b>Define the objective</b> &mdash; what question am I answering, and is it ethical and in scope?</li>
+  <li><b>Record the starting information</b> &mdash; exactly what was given, before any research.</li>
+  <li><b>Collect</b> &mdash; search open sources and save each source link with the time it was accessed.</li>
+  <li><b>Verify</b> &mdash; confirm each finding with at least two independent sources where possible.</li>
+  <li><b>Analyse and report</b> &mdash; separate facts from assessments and state confidence.</li>
+</ol>
+
+<h3>Tools I Use</h3>
+<ul>
+  <li><a href="https://osintframework.com/">OSINT Framework</a> &mdash; directory of OSINT tools by category</li>
+  <li><a href="https://exiftool.org/">ExifTool</a> &mdash; reading image and file metadata</li>
+  <li><a href="https://crt.sh/">crt.sh</a> &mdash; certificate transparency search</li>
+  <li><a href="https://urlscan.io/">urlscan.io</a> &mdash; safe scanning and screenshots of URLs</li>
+  <li><a href="https://lookup.icann.org/">ICANN Lookup</a> &mdash; domain registration (RDAP/WHOIS) data</li>
+  <li><a href="https://web.archive.org/">Wayback Machine</a> &mdash; historical copies of web pages</li>
+  <li><a href="https://www.shodan.io/">Shodan</a> &mdash; internet-facing services and banners</li>
+</ul>
+
+<!-- ===================================================================== -->
+<hr>
+<h2 id="threat-intel">Threat Intelligence Research</h2>
+
+<p>Research notes and reports on threat actors, malware, indicators of compromise and phishing. Indicators are always <b>defanged</b> (e.g. <code>hxxp://example[.]com</code>, <code>192.0.2[.]10</code>) so they cannot be clicked by accident. Example entries use reserved documentation addresses and domains, not real malicious infrastructure.</p>
+
+<!--
+  HOW TO ADD RESEARCH
+  1. Copy pages/threat-intel/_template.html to pages/threat-intel/<name>.html
+  2. Add one entry to js/data.js with section: "threat-intel" and category
+     set to exactly one of the headings below.
+-->
+
+<h3 id="ti-actors">Threat Actor Research</h3>
+<ul class="entry-list" data-section="threat-intel" data-category="Threat Actor Research"><li><i>Enable JavaScript to see this list.</i></li></ul>
+
+<h3 id="ti-malware">Malware Analysis Notes</h3>
+<ul class="entry-list" data-section="threat-intel" data-category="Malware Analysis Notes"><li><i>Enable JavaScript to see this list.</i></li></ul>
+
+<h3 id="ti-ioc">IOC Documentation</h3>
+<ul class="entry-list" data-section="threat-intel" data-category="IOC Documentation"><li><i>Enable JavaScript to see this list.</i></li></ul>
+
+<h3 id="ti-ipdomain">IP &amp; Domain Investigations</h3>
+<ul class="entry-list" data-section="threat-intel" data-category="IP &amp; Domain Investigations"><li><i>Enable JavaScript to see this list.</i></li></ul>
+
+<h3 id="ti-phishing">Phishing Analysis</h3>
+<ul class="entry-list" data-section="threat-intel" data-category="Phishing Analysis"><li><i>Enable JavaScript to see this list.</i></li></ul>
+
+<h3 id="ti-reports">Threat Intelligence Reports</h3>
+<ul class="entry-list" data-section="threat-intel" data-category="Threat Intelligence Reports"><li><i>Enable JavaScript to see this list.</i></li></ul>
+
+<h3>Frameworks Referenced</h3>
+<ul>
+  <li><a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> &mdash; adversary tactics and techniques</li>
+  <li><a href="https://www.cisa.gov/topics/cyber-threats-and-advisories">CISA Cyber Threats and Advisories</a></li>
+  <li>Pyramid of Pain &mdash; see my <a href="tryhackme/pyramid-of-pain.html">TryHackMe notes</a></li>
+</ul>
+
+<!-- ===================================================================== -->
+<hr>
+<h2 id="projects">Cybersecurity Projects</h2>
+
+<p>Personal technical projects. Each project page covers the description, objectives, technologies, implementation, diagrams or screenshots, results, lessons learned and a link to the source code. My GitHub profile: [add GitHub profile link].</p>
+
+<!--
+  HOW TO ADD A PROJECT
+  1. Copy pages/projects/_template.html to pages/projects/<project-name>.html
+  2. Add one entry to js/data.js with section: "projects", category: "Project"
+-->
+
+<ul class="entry-list" data-section="projects"><li><i>Enable JavaScript to see this list.</i></li></ul>
+
+<!-- ===================================================================== -->
+<hr>
+<h2 id="networking">Linux &amp; Networking</h2>
+
+<p>Reference notes on the Linux and networking fundamentals that every SOC analyst relies on. These pages are written as study notes and are updated as I learn more.</p>
+
+<h3>Linux</h3>
+<ul class="entry-list">
+  <li><a href="networking/linux-commands.html">Linux Commands Reference</a><br><span class="small">Everyday commands grouped by task</span></li>
+  <li><a href="networking/linux-filesystem.html">The Linux File System</a><br><span class="small">Directory layout, permissions and important files</span></li>
+</ul>
+
+<h3>Networking</h3>
+<ul class="entry-list">
+  <li><a href="networking/network-protocols.html">Network Protocols</a><br><span class="small">OSI and TCP/IP models, key protocols</span></li>
+  <li><a href="networking/common-ports.html">Common Ports</a><br><span class="small">Well-known ports and what to watch for</span></li>
+  <li><a href="networking/tcp-vs-udp.html">TCP vs UDP</a><br><span class="small">The two transport protocols compared</span></li>
+  <li><a href="networking/dns-resolution.html">DNS Resolution</a><br><span class="small">How names become addresses</span></li>
+  <li><a href="networking/troubleshooting.html">Network Troubleshooting</a><br><span class="small">A layer-by-layer checklist with commands</span></li>
+</ul>
+
+<!-- To add a new note: create pages/networking/<name>.html from any existing
+     note, link it in the list above, and add one entry to js/data.js
+     (section: "networking") so it appears in search. -->
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="search.html">Search the Archive</a> &nbsp;|&nbsp; <a href="contact.html">Contact</a></p>
+  <p>Page last updated <span data-modified></span></p>
+</footer>
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

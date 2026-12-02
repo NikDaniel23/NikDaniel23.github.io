@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270" role="img" aria-label="Screenshot placeholder">
+  <rect x="0.5" y="0.5" width="479" height="269" fill="#ffffff" stroke="#808080"/>
+  <line x1="0" y1="0" x2="480" y2="270" stroke="#c0c0c0"/>
+  <line x1="480" y1="0" x2="0" y2="270" stroke="#c0c0c0"/>
+  <rect x="140" y="118" width="200" height="34" fill="#ffffff"/>
+  <text x="240" y="140" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="middle" fill="#000000">SCREENSHOT PLACEHOLDER</text>
+</svg>

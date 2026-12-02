@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common Ports — NIK DANIEL</title>
+<meta name="description" content="Well-known network ports, their services and security notes.">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Main Directory</a> &gt; <a href="../research.html#networking">Linux &amp; Networking</a> &gt; Common Ports</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">Common Ports</h1>
+<p>Ports 0&ndash;1023 are “well-known” ports, 1024&ndash;49151 are registered ports, and 49152&ndash;65535 are dynamic (ephemeral) ports used by clients. A service can run on any port, so a port number is a hint, not proof.</p>
+
+<div class="table-wrap"><table class="data full">
+  <caption>Common ports and services</caption>
+  <thead><tr><th scope="col">Port</th><th scope="col">Protocol</th><th scope="col">Service</th><th scope="col">Security notes</th></tr></thead>
+  <tbody>
+    <tr><td>20, 21</td><td>TCP</td><td>FTP</td><td>Cleartext credentials; check for anonymous login</td></tr>
+    <tr><td>22</td><td>TCP</td><td>SSH</td><td>Brute-force target; prefer key-based login</td></tr>
+    <tr><td>23</td><td>TCP</td><td>Telnet</td><td>Cleartext; common on IoT devices; should be disabled</td></tr>
+    <tr><td>25</td><td>TCP</td><td>SMTP</td><td>Mail relay; open relays are abused for spam</td></tr>
+    <tr><td>53</td><td>UDP/TCP</td><td>DNS</td><td>Watch for tunnelling and unusual query volumes</td></tr>
+    <tr><td>67, 68</td><td>UDP</td><td>DHCP</td><td>Rogue DHCP servers can redirect traffic</td></tr>
+    <tr><td>69</td><td>UDP</td><td>TFTP</td><td>No authentication</td></tr>
+    <tr><td>80</td><td>TCP</td><td>HTTP</td><td>Unencrypted web traffic</td></tr>
+    <tr><td>88</td><td>TCP/UDP</td><td>Kerberos</td><td>Active Directory authentication</td></tr>
+    <tr><td>110</td><td>TCP</td><td>POP3</td><td>Cleartext mail retrieval</td></tr>
+    <tr><td>123</td><td>UDP</td><td>NTP</td><td>Accurate time is essential for log correlation</td></tr>
+    <tr><td>135</td><td>TCP</td><td>Microsoft RPC</td><td>Windows remote management; internal only</td></tr>
+    <tr><td>137&ndash;139</td><td>UDP/TCP</td><td>NetBIOS</td><td>Legacy Windows networking</td></tr>
+    <tr><td>143</td><td>TCP</td><td>IMAP</td><td>Cleartext mail retrieval</td></tr>
+    <tr><td>161, 162</td><td>UDP</td><td>SNMP</td><td>Default community strings (“public”) leak device data</td></tr>
+    <tr><td>389</td><td>TCP/UDP</td><td>LDAP</td><td>Directory queries; enumeration target</td></tr>
+    <tr><td>443</td><td>TCP (UDP for HTTP/3)</td><td>HTTPS</td><td>Encrypted web; most malware C2 also hides here</td></tr>
+    <tr><td>445</td><td>TCP</td><td>SMB</td><td>Lateral movement; must not face the internet</td></tr>
+    <tr><td>465, 587</td><td>TCP</td><td>SMTP over TLS / submission</td><td>Authenticated mail sending</td></tr>
+    <tr><td>514</td><td>UDP</td><td>Syslog</td><td>Log forwarding to a SIEM</td></tr>
+    <tr><td>636</td><td>TCP</td><td>LDAPS</td><td>LDAP over TLS</td></tr>
+    <tr><td>993, 995</td><td>TCP</td><td>IMAPS, POP3S</td><td>Encrypted mail retrieval</td></tr>
+    <tr><td>1433</td><td>TCP</td><td>Microsoft SQL Server</td><td>Database; internal only</td></tr>
+    <tr><td>3306</td><td>TCP</td><td>MySQL / MariaDB</td><td>Database; internal only</td></tr>
+    <tr><td>3389</td><td>TCP</td><td>RDP</td><td>Brute-force and ransomware entry point when exposed</td></tr>
+    <tr><td>5432</td><td>TCP</td><td>PostgreSQL</td><td>Database; internal only</td></tr>
+    <tr><td>5985, 5986</td><td>TCP</td><td>WinRM (HTTP / HTTPS)</td><td>PowerShell remoting; lateral movement</td></tr>
+    <tr><td>8080, 8443</td><td>TCP</td><td>Alternative HTTP / HTTPS</td><td>Admin panels and proxies</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Checking Ports</h2>
+<pre># Which ports are listening on this machine (Linux)
+ss -tulpn
+
+# Scan a lab host you are authorised to test
+nmap -sV -p 1-1000 192.168.56.101</pre>
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="../research.html#networking">Linux &amp; Networking</a> &nbsp;|&nbsp; <a href="../search.html">Search the Archive</a></p>
+  <p>Page last updated <span data-modified></span></p>
+</footer>
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script>
+</body>
+</html>

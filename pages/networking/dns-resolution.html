@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS Resolution — NIK DANIEL</title>
+<meta name="description" content="How DNS resolution works, record types, and DNS abuse to look for.">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Main Directory</a> &gt; <a href="../research.html#networking">Linux &amp; Networking</a> &gt; DNS Resolution</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">DNS Resolution</h1>
+<p>The Domain Name System turns names such as <code>www.example.com</code> into IP addresses. It is hierarchical: root servers know the top-level domain servers, which know the authoritative servers for each domain.</p>
+
+<h2>Step by Step</h2>
+<ol>
+  <li>The application asks the operating system's <b>stub resolver</b>. It checks its cache and the <code>hosts</code> file.</li>
+  <li>If there is no answer, the query goes to the configured <b>recursive resolver</b> (the ISP's, the company's, or a public one).</li>
+  <li>If the resolver has no cached answer, it asks a <b>root server</b>, which refers it to the <b>.com TLD servers</b>.</li>
+  <li>The TLD servers refer it to the <b>authoritative name servers</b> for <code>example.com</code>.</li>
+  <li>The authoritative server returns the record. The resolver caches it for the record's <b>TTL</b> and returns it to the client.</li>
+</ol>
+<pre>Client -&gt; Recursive resolver -&gt; Root (.)
+                             -&gt; TLD (.com)
+                             -&gt; Authoritative (example.com)
+       &lt;- answer (cached for TTL seconds)</pre>
+
+<h2>Record Types</h2>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Type</th><th scope="col">Holds</th></tr></thead>
+  <tbody>
+    <tr><td>A / AAAA</td><td>IPv4 / IPv6 address</td></tr>
+    <tr><td>CNAME</td><td>Alias to another name</td></tr>
+    <tr><td>MX</td><td>Mail servers for the domain</td></tr>
+    <tr><td>NS</td><td>Authoritative name servers</td></tr>
+    <tr><td>TXT</td><td>Free text; holds SPF and DMARC policies and verification tokens</td></tr>
+    <tr><td>PTR</td><td>Reverse lookup: IP address to name</td></tr>
+    <tr><td>SOA</td><td>Zone administration details</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Commands</h2>
+<pre>dig example.com A
+dig example.com MX +short
+dig -x 192.0.2.10              # reverse lookup
+dig +trace example.com         # follow the delegation from the root
+nslookup example.com           # also available on Windows</pre>
+
+<h2>DNS in Security Monitoring</h2>
+<ul>
+  <li><b>DNS tunnelling</b> &mdash; data hidden in long, random-looking subdomains, often in TXT queries.</li>
+  <li><b>Domain generation algorithms (DGA)</b> &mdash; malware querying many random domains, most returning NXDOMAIN.</li>
+  <li><b>Newly registered and look-alike domains</b> &mdash; common in phishing.</li>
+  <li><b>DNS logs</b> show which hosts tried to reach a malicious domain, even if the connection was blocked.</li>
+</ul>
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="../research.html#networking">Linux &amp; Networking</a> &nbsp;|&nbsp; <a href="../search.html">Search the Archive</a></p>
+  <p>Page last updated <span data-modified></span></p>
+</footer>
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script>
+</body>
+</html>

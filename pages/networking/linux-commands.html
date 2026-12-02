@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Commands Reference — NIK DANIEL</title>
+<meta name="description" content="Everyday Linux commands grouped by task, with notes for security analysts.">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Main Directory</a> &gt; <a href="../research.html#networking">Linux &amp; Networking</a> &gt; Linux Commands</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">Linux Commands Reference</h1>
+<p>Commands I use most, grouped by task. Use <code>man &lt;command&gt;</code> or <code>&lt;command&gt; --help</code> for full options.</p>
+
+<h2>Navigation and Files</h2>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Command</th><th scope="col">Purpose</th><th scope="col">Example</th></tr></thead>
+  <tbody>
+    <tr><td><code>pwd</code></td><td>Print the current directory</td><td><code>pwd</code></td></tr>
+    <tr><td><code>ls</code></td><td>List files; <code>-l</code> long format, <code>-a</code> include hidden</td><td><code>ls -la /etc</code></td></tr>
+    <tr><td><code>cd</code></td><td>Change directory</td><td><code>cd /var/log</code></td></tr>
+    <tr><td><code>cat</code>, <code>less</code></td><td>Print a file / page through it</td><td><code>less /var/log/syslog</code></td></tr>
+    <tr><td><code>head</code>, <code>tail</code></td><td>First / last lines; <code>tail -f</code> follows new lines</td><td><code>tail -f /var/log/auth.log</code></td></tr>
+    <tr><td><code>cp</code>, <code>mv</code>, <code>rm</code></td><td>Copy, move/rename, remove</td><td><code>cp notes.txt notes.bak</code></td></tr>
+    <tr><td><code>mkdir</code>, <code>touch</code></td><td>Make a directory / create an empty file</td><td><code>mkdir -p case01/evidence</code></td></tr>
+    <tr><td><code>file</code></td><td>Identify a file's real type from its contents</td><td><code>file invoice.pdf</code></td></tr>
+  </tbody>
+</table></div>
+
+<h2>Searching</h2>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Command</th><th scope="col">Purpose</th><th scope="col">Example</th></tr></thead>
+  <tbody>
+    <tr><td><code>find</code></td><td>Find files by name, size, time, owner</td><td><code>find / -name "*.conf" 2&gt;/dev/null</code></td></tr>
+    <tr><td><code>find -mtime</code></td><td>Files modified in the last N days</td><td><code>find /tmp -mtime -1</code></td></tr>
+    <tr><td><code>grep</code></td><td>Search text; <code>-i</code> ignore case, <code>-r</code> recursive, <code>-v</code> invert</td><td><code>grep -i "failed" auth.log</code></td></tr>
+    <tr><td><code>which</code></td><td>Show which program runs for a command</td><td><code>which python3</code></td></tr>
+  </tbody>
+</table></div>
+
+<h2>Text Processing</h2>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Command</th><th scope="col">Purpose</th><th scope="col">Example</th></tr></thead>
+  <tbody>
+    <tr><td><code>wc -l</code></td><td>Count lines</td><td><code>grep "Failed" auth.log | wc -l</code></td></tr>
+    <tr><td><code>sort</code>, <code>uniq -c</code></td><td>Sort lines; count duplicates</td><td><code>sort ips.txt | uniq -c | sort -nr</code></td></tr>
+    <tr><td><code>cut</code></td><td>Pick fields by delimiter</td><td><code>cut -d: -f1 /etc/passwd</code></td></tr>
+    <tr><td><code>awk</code></td><td>Field-based processing</td><td><code>awk '{print $1}' access.log</code></td></tr>
+    <tr><td><code>sed</code></td><td>Stream editing (find and replace)</td><td><code>sed 's/http/hxxp/g' iocs.txt</code></td></tr>
+  </tbody>
+</table></div>
+
+<h2>Users and Permissions</h2>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Command</th><th scope="col">Purpose</th><th scope="col">Example</th></tr></thead>
+  <tbody>
+    <tr><td><code>whoami</code>, <code>id</code></td><td>Current user, its UID and groups</td><td><code>id</code></td></tr>
+    <tr><td><code>sudo</code></td><td>Run a command as another user (root by default)</td><td><code>sudo -l</code> (list allowed commands)</td></tr>
+    <tr><td><code>chmod</code></td><td>Change permissions</td><td><code>chmod 640 report.txt</code></td></tr>
+    <tr><td><code>chown</code></td><td>Change owner and group</td><td><code>chown nik:analysts report.txt</code></td></tr>
+    <tr><td><code>last</code>, <code>who</code></td><td>Login history / who is logged in now</td><td><code>last -n 20</code></td></tr>
+  </tbody>
+</table></div>
+
+<h2>Processes and System</h2>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Command</th><th scope="col">Purpose</th><th scope="col">Example</th></tr></thead>
+  <tbody>
+    <tr><td><code>ps</code></td><td>List processes</td><td><code>ps aux</code></td></tr>
+    <tr><td><code>top</code> / <code>htop</code></td><td>Live process view</td><td><code>top</code></td></tr>
+    <tr><td><code>kill</code></td><td>Send a signal to a process</td><td><code>kill -9 1234</code></td></tr>
+    <tr><td><code>systemctl</code></td><td>Manage services</td><td><code>systemctl status ssh</code></td></tr>
+    <tr><td><code>journalctl</code></td><td>Read the systemd journal</td><td><code>journalctl -u ssh --since today</code></td></tr>
+    <tr><td><code>df -h</code>, <code>du -sh</code></td><td>Disk free / directory size</td><td><code>du -sh /var/log</code></td></tr>
+  </tbody>
+</table></div>
+
+<h2>Networking</h2>
+<p>See <a href="troubleshooting.html">Network Troubleshooting</a> for <code>ip</code>, <code>ss</code>, <code>ping</code>, <code>dig</code>, <code>curl</code> and <code>tcpdump</code>.</p>
+
+<h2>Shell Operators</h2>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Operator</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>|</code></td><td>Pipe output of one command into the next</td></tr>
+    <tr><td><code>&gt;</code> / <code>&gt;&gt;</code></td><td>Write output to a file (overwrite / append)</td></tr>
+    <tr><td><code>&amp;&amp;</code></td><td>Run the next command only if the previous one succeeded</td></tr>
+    <tr><td><code>&amp;</code></td><td>Run a command in the background</td></tr>
+    <tr><td><code>2&gt;/dev/null</code></td><td>Discard error messages</td></tr>
+  </tbody>
+</table></div>
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="../research.html#networking">Linux &amp; Networking</a> &nbsp;|&nbsp; <a href="../search.html">Search the Archive</a></p>
+  <p>Page last updated <span data-modified></span></p>
+</footer>
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script>
+</body>
+</html>

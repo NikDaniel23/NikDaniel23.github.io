@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Geolocation Exercise — OSINT — NIK DANIEL</title>
+<meta name="description" content="OSINT investigation: locating where a practice photograph was taken using open sources.">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Main Directory</a> &gt; <a href="../research.html#osint">OSINT Investigations</a> &gt; Image Geolocation Exercise</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">Image Geolocation Exercise</h1>
+
+<div class="notice"><b>EXAMPLE INVESTIGATION</b><br>Placeholder showing the report format. Findings below are illustrative.</div>
+
+<div class="table-wrap"><table class="data meta full">
+  <tr><th scope="row">Investigation</th><td>Image Geolocation Exercise</td></tr>
+  <tr><th scope="row">Type</th><td>Training exercise (image supplied by the exercise organiser)</td></tr>
+  <tr><th scope="row">Date</th><td>2026-10-12 (example)</td></tr>
+  <tr><th scope="row">Status</th><td>Closed</td></tr>
+</table></div>
+
+<h2>Objective</h2>
+<p>Determine the city and street where the supplied photograph was taken, and estimate the time of day.</p>
+
+<h2>Starting Information</h2>
+<ul>
+  <li>One JPEG image of a street scene with shop signs, a bus stop and a tall building in the background.</li>
+  <li>No other context.</li>
+</ul>
+
+<h2>Investigation Methodology</h2>
+<ol>
+  <li><b>Metadata</b> &mdash; checked for EXIF GPS data with ExifTool. GPS fields had been removed; camera model and timestamp remained.
+<pre>exiftool -a -G1 street.jpg</pre></li>
+  <li><b>Reverse image search</b> &mdash; searched the full image and cropped sections of the tall building.</li>
+  <li><b>Visual clues</b> &mdash; noted the language and script on signs, the side of the road traffic drives on, the bus stop design and the shop names.</li>
+  <li><b>Map verification</b> &mdash; matched the shop names and building outline using online maps and street-level imagery.</li>
+  <li><b>Time estimate</b> &mdash; compared shadow direction and length with the sun position for the candidate location.</li>
+</ol>
+
+<h2>Open-Source Tools Used</h2>
+<ul>
+  <li><a href="https://exiftool.org/">ExifTool</a></li>
+  <li>Reverse image search engines</li>
+  <li>Online maps with street-level imagery</li>
+  <li><a href="https://www.suncalc.org/">SunCalc</a> (sun position)</li>
+</ul>
+
+<h2>Findings</h2>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">#</th><th scope="col">Finding</th><th scope="col">Confidence</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>[City / district] &mdash; based on the landmark building identified by reverse image search</td><td>High</td></tr>
+    <tr><td>2</td><td>[Street name] &mdash; shop names matched street-level imagery</td><td>High</td></tr>
+    <tr><td>3</td><td>Photo taken in the late afternoon &mdash; shadow angle</td><td>Medium</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Evidence and Source Links</h2>
+<ul>
+  <li>[Link to map location] &mdash; accessed [date]</li>
+  <li>[Link to matching reference image] &mdash; accessed [date]</li>
+</ul>
+<figure>
+  <img src="../../assets/images/screenshot-placeholder.svg" width="480" height="270" alt="Placeholder: replace with a side-by-side of the supplied photo and the matching street-level view.">
+  <figcaption>Figure 1. Supplied image compared with street-level imagery.</figcaption>
+</figure>
+
+<h2>Conclusion</h2>
+<p>The photograph was taken on [street], [city], most likely in the late afternoon. Removing GPS metadata was not enough to hide the location: signage and landmarks gave it away. This is a useful lesson for operational security when sharing photos online.</p>
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="../research.html#osint">OSINT Investigations</a> &nbsp;|&nbsp; <a href="../search.html">Search the Archive</a></p>
+  <p>Page last updated <span data-modified></span></p>
+</footer>
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script>
+</body>
+</html>

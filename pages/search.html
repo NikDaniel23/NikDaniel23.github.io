@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search the Archive — NIK DANIEL</title>
+<meta name="description" content="Search writeups, investigations, research notes and learning logs.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Main Directory</a> &gt; Search the Archive</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">Search the Archive</h1>
+
+<form id="search-form" action="search.html" method="get" role="search" class="center">
+  <label for="q">Search for:</label>
+  <input type="search" id="q" name="q" size="28">
+  <label for="section">in</label>
+  <select id="section" name="section">
+    <option value="">All sections</option>
+    <option value="soc-journey">SOC Learning Journey</option>
+    <option value="tryhackme">TryHackMe Writeups</option>
+    <option value="ctf">CTF Writeups</option>
+    <option value="osint">OSINT Investigations</option>
+    <option value="projects">Projects</option>
+    <option value="networking">Linux &amp; Networking</option>
+    <option value="threat-intel">Threat Intelligence</option>
+  </select>
+  <input type="submit" value="Search">
+</form>
+<p class="center small">Searches titles, summaries and tags. All words must match. Leave blank to list everything.</p>
+
+<hr>
+<div id="search-results" aria-live="polite">
+  <noscript><p>The search requires JavaScript. Please use the <a href="../index.html">Main Directory</a> to browse instead.</p></noscript>
+</div>
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="search.html">Search the Archive</a> &nbsp;|&nbsp; <a href="contact.html">Contact</a></p>
+  <p>Page last updated <span data-modified></span></p>
+</footer>
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

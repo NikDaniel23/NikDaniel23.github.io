@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSH Brute-Force Source IP — Threat Intelligence — NIK DANIEL</title>
+<meta name="description" content="IP investigation: enriching an IP address seen in lab authentication logs.">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Main Directory</a> &gt; <a href="../research.html#threat-intel">Threat Intelligence</a> &gt; IP Investigation</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">Investigating an SSH Brute-Force Source IP</h1>
+
+<div class="notice"><b>EXAMPLE INVESTIGATION</b><br>Fictional scenario using the reserved documentation address 198.51.100.23.</div>
+
+<div class="table-wrap"><table class="data meta full">
+  <tr><th scope="row">Indicator</th><td><code>198.51.100[.]23</code></td></tr>
+  <tr><th scope="row">Seen in</th><td><code>/var/log/auth.log</code> on an internet-facing lab VM</td></tr>
+  <tr><th scope="row">Date</th><td>2026-11-14 (example)</td></tr>
+</table></div>
+
+<h2>Trigger</h2>
+<pre>Nov 14 02:13:07 lab-vm sshd[2210]: Failed password for invalid user admin from 198.51.100.23 port 51422 ssh2
+Nov 14 02:13:09 lab-vm sshd[2212]: Failed password for invalid user test from 198.51.100.23 port 51460 ssh2
+... 412 similar lines in 20 minutes</pre>
+
+<h2>Enrichment</h2>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">Source</th><th scope="col">Result (illustrative)</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://www.abuseipdb.com/">AbuseIPDB</a></td><td>[Number of reports, categories e.g. “SSH brute-force”, confidence score]</td></tr>
+    <tr><td><a href="https://www.shodan.io/">Shodan</a></td><td>[Open ports and services on the IP]</td></tr>
+    <tr><td>RDAP / WHOIS (<a href="https://lookup.icann.org/">ICANN Lookup</a> or regional registry)</td><td>[Owning network, country]</td></tr>
+    <tr><td>Reverse DNS (<code>dig -x</code>)</td><td>[PTR record, if any]</td></tr>
+    <tr><td><a href="https://www.virustotal.com/">VirusTotal</a></td><td>[Detections, related domains]</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Assessment</h2>
+<p>The pattern (many usernames, short intervals, no successful login) matches automated, opportunistic SSH scanning rather than a targeted attack. No successful authentication from this IP was found:</p>
+<pre>grep "Accepted" auth.log | grep 198.51.100.23   # no results</pre>
+
+<h2>Actions</h2>
+<ul>
+  <li>Blocked the IP at the lab firewall; added to the <a href="ioc-register.html">IOC Register</a>.</li>
+  <li>Disabled password authentication for SSH and enabled key-only login.</li>
+  <li>Considered fail2ban to block repeat offenders automatically.</li>
+</ul>
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="../research.html#threat-intel">Threat Intelligence</a> &nbsp;|&nbsp; <a href="../search.html">Search the Archive</a></p>
+  <p>Page last updated <span data-modified></span></p>
+</footer>
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script>
+</body>
+</html>

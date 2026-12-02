@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing Domain Infrastructure Review — OSINT — NIK DANIEL</title>
+<meta name="description" content="OSINT investigation: mapping the infrastructure behind a fictional credential-phishing domain.">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Main Directory</a> &gt; <a href="../research.html#osint">OSINT Investigations</a> &gt; Phishing Domain Infrastructure Review</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">Phishing Domain Infrastructure Review</h1>
+
+<div class="notice"><b>EXAMPLE INVESTIGATION</b><br>Fictional scenario. The domain and IP addresses are reserved documentation values, not real infrastructure.</div>
+
+<div class="table-wrap"><table class="data meta full">
+  <tr><th scope="row">Investigation</th><td>Phishing Domain Infrastructure Review</td></tr>
+  <tr><th scope="row">Type</th><td>Training exercise</td></tr>
+  <tr><th scope="row">Date</th><td>2026-11-02 (example)</td></tr>
+  <tr><th scope="row">Status</th><td>Closed</td></tr>
+</table></div>
+
+<h2>Objective</h2>
+<p>Using only passive, open sources, identify the hosting, registration details and any related domains for a link found in a phishing email, to support blocking and reporting.</p>
+
+<h2>Starting Information</h2>
+<ul>
+  <li>URL from the email: <code>hxxps://secure-login-portal[.]example/verify</code></li>
+  <li>Email received [date]; see the related <a href="../threat-intel/phishing-email-analysis.html">email analysis</a>.</li>
+</ul>
+
+<h2>Investigation Methodology</h2>
+<ol>
+  <li><b>Safe preview</b> &mdash; submitted the URL to urlscan.io rather than visiting it, to capture a screenshot and the resources it loaded.</li>
+  <li><b>DNS</b> &mdash; resolved A, MX and NS records.
+<pre>dig secure-login-portal.example A +short
+dig secure-login-portal.example NS +short</pre></li>
+  <li><b>Registration</b> &mdash; checked RDAP/WHOIS for creation date and registrar.</li>
+  <li><b>Certificate transparency</b> &mdash; searched crt.sh for certificates issued to the domain and for similar names.</li>
+  <li><b>Reputation</b> &mdash; checked the domain and IP on VirusTotal and AbuseIPDB.</li>
+  <li><b>Pivoting</b> &mdash; looked for other domains on the same IP and with the same certificate patterns.</li>
+</ol>
+
+<h2>Open-Source Tools Used</h2>
+<ul>
+  <li><a href="https://urlscan.io/">urlscan.io</a>, <a href="https://crt.sh/">crt.sh</a>, <a href="https://lookup.icann.org/">ICANN Lookup</a></li>
+  <li><a href="https://www.virustotal.com/">VirusTotal</a>, <a href="https://www.abuseipdb.com/">AbuseIPDB</a></li>
+  <li><code>dig</code></li>
+</ul>
+
+<h2>Findings</h2>
+<div class="table-wrap"><table class="data full">
+  <thead><tr><th scope="col">#</th><th scope="col">Finding</th><th scope="col">Source</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Domain registered 3 days before the email was sent</td><td>RDAP</td></tr>
+    <tr><td>2</td><td>Resolves to <code>203.0.113[.]45</code> on a low-cost hosting provider</td><td>dig, urlscan.io</td></tr>
+    <tr><td>3</td><td>Page imitates a generic webmail login and posts credentials to <code>/submit.php</code></td><td>urlscan.io</td></tr>
+    <tr><td>4</td><td>Free TLS certificate issued the same day; two look-alike names in the same certificate</td><td>crt.sh</td></tr>
+    <tr><td>5</td><td>Two other look-alike domains hosted on the same IP</td><td>Passive DNS</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Evidence and Source Links</h2>
+<ul>
+  <li>[urlscan.io result link] &mdash; accessed [date]</li>
+  <li>[crt.sh query link] &mdash; accessed [date]</li>
+</ul>
+<p>All indicators were added to the <a href="../threat-intel/ioc-register.html">IOC Register</a>.</p>
+
+<h2>Conclusion</h2>
+<p>The domain is a newly registered credential-harvesting site, part of a small cluster of look-alike domains on one server. Recommended actions: block the domain and IP, search mail and proxy logs for other recipients and visits, and report the site to the hosting provider and registrar.</p>
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="../research.html#osint">OSINT Investigations</a> &nbsp;|&nbsp; <a href="../search.html">Search the Archive</a></p>
+  <p>Page last updated <span data-modified></span></p>
+</footer>
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script>
+</body>
+</html>

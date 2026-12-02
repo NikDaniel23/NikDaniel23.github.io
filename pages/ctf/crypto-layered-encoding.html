@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layered Encoding — CTF Writeup — NIK DANIEL</title>
+<meta name="description" content="CTF writeup (cryptography): decoding Base64 and ROT13 layers with CyberChef.">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Main Directory</a> &gt; <a href="../writeups.html#ctf">CTF Writeups</a> &gt; Layered Encoding</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">Layered Encoding</h1>
+
+<div class="notice"><b>EXAMPLE WRITEUP</b><br>A fictional practice challenge showing the writeup format.</div>
+
+<div class="table-wrap"><table class="data meta full">
+  <tr><th scope="row">Challenge</th><td>Layered Encoding</td></tr>
+  <tr><th scope="row">Event</th><td>[Practice CTF name]</td></tr>
+  <tr><th scope="row">Category</th><td>Cryptography</td></tr>
+  <tr><th scope="row">Points</th><td>50</td></tr>
+  <tr><th scope="row">Date</th><td>2026-10-05 (example)</td></tr>
+</table></div>
+
+<h2>Challenge Description</h2>
+<p>“It's not encrypted, it's just wearing a few coats.” A text file containing one long string ending in <code>=</code>.</p>
+
+<h2>Approach</h2>
+<ol>
+  <li>The character set (A&ndash;Z, a&ndash;z, 0&ndash;9, <code>+</code>, <code>/</code>) and trailing <code>=</code> padding pointed to <b>Base64</b>.</li>
+  <li>Decoded it in <a href="https://gchq.github.io/CyberChef/">CyberChef</a> with “From Base64”. The output looked like readable text with shifted letters, e.g. <code>SYNT{...}</code>.</li>
+  <li><code>SYNT</code> is <code>FLAG</code> shifted by 13 letters, so the second layer is <b>ROT13</b>. Added the “ROT13” operation.</li>
+  <li>The same can be done on the command line:
+<pre>base64 -d challenge.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'</pre></li>
+</ol>
+
+<h2>Flag</h2>
+<p><code>FLAG{example_only}</code></p>
+
+<h2>Screenshots</h2>
+<figure>
+  <img src="../../assets/images/screenshot-placeholder.svg" width="480" height="270" alt="Placeholder: replace with a screenshot of the CyberChef recipe From Base64 then ROT13.">
+  <figcaption>Figure 1. CyberChef recipe: From Base64 &rarr; ROT13.</figcaption>
+</figure>
+
+<h2>What I Learned</h2>
+<p>Encoding is not encryption: anyone can reverse it without a key. Recognising common encodings by their alphabet and padding saves time, and CyberChef's “Magic” operation can suggest likely decodings. Attackers use the same tricks to hide commands, e.g. Base64-encoded PowerShell, so this skill is useful in log analysis too.</p>
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="../writeups.html#ctf">CTF Writeups</a> &nbsp;|&nbsp; <a href="../search.html">Search the Archive</a></p>
+  <p>Page last updated <span data-modified></span></p>
+</footer>
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+/* ==========================================================================
+   NIK DANIEL — Cybersecurity Portfolio
+   Plain, early-web stylesheet modelled on the classic corporate home page.
+   No gradients, shadows, rounded corners or animation — on purpose.
+   ========================================================================== */
+
+/* ---- Colours --------------------------------------------------------------
+   Reference site palette: navy text, purple links, red visited links.
+   For black text with browser-default links instead, swap in:
+     --text: #000000;  --link: #0000ee;  --visited: #551a8b;
+   -------------------------------------------------------------------------- */
+:root {
+  --bg: #ffffff;
+  --text: #000080;
+  --link: #800080;
+  --visited: #ff0000;
+  --active: #ff0000;
+  --rule: #808080;
+  --notice: #ff0000;
+}
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+a { color: var(--link); text-decoration: underline; }
+a:visited { color: var(--visited); }
+a:active { color: var(--active); }
+
+img { max-width: 100%; height: auto; border: 0; }
+
+/* Accessibility: skip link, visible only when focused */
+.skip-link { position: absolute; left: -9999px; top: 0; }
+.skip-link:focus { left: 8px; top: 8px; background: var(--bg); padding: 2px 4px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---- Masthead ------------------------------------------------------------ */
+.masthead { text-align: center; font-weight: bold; margin: 8px 0 0; }
+.masthead .name { font-size: 18px; margin: 0; font-weight: bold; }
+.masthead .name .big { font-size: 32px; }
+.masthead .sub { font-size: 13px; margin: 0; }
+.masthead .official { font-size: 16px; margin: 0; }
+.intro { text-align: center; width: 90%; max-width: 46em; margin: 12px auto 4px; }
+
+/* ---- Home page directory (two columns, bulleted, like the reference) ---- */
+.directory {
+  width: 90%;
+  margin: 16px auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  list-style: disc;
+}
+.directory li { margin: 0 16px 14px 40px; min-height: 2.6em; }
+
+.small { font-size: 11px; }
+.updated { font-size: 11px; }
+
+.home-block { text-align: center; font-size: 13px; margin: 10px 0; }
+.home-block .label { font-weight: bold; font-size: 16px; margin: 0 0 4px; }
+.fine { font-size: 13px; margin: 8px 0; }
+
+/* ---- Inner pages --------------------------------------------------------- */
+.crumbs { font-size: 13px; margin: 4px 0 0; }
+.content { width: 90%; max-width: 52em; margin: 0 auto 16px; }
+.page-title { text-align: center; font-size: 22px; margin: 10px 0 6px; }
+.content h2 { font-size: 19px; margin: 22px 0 6px; }
+.content h3 { font-size: 17px; margin: 16px 0 4px; }
+.content p { margin: 8px 0; }
+.content ul, .content ol { margin: 6px 0; }
+.content li { margin: 2px 0; }
+.entry-list li { margin-bottom: 8px; }
+.center { text-align: center; }
+
+/* Red-bordered notice box, after the reference site's announcement box */
+.notice {
+  border: 1px solid var(--notice);
+  padding: 4px 10px;
+  margin: 12px auto;
+  max-width: 34em;
+  text-align: center;
+}
+
+/* Tables: plain ruled grid, used for data — not for layout */
+.table-wrap { overflow-x: auto; margin: 8px 0; }
+table.data { border-collapse: collapse; border: 1px solid var(--rule); }
+table.data caption { font-weight: bold; text-align: left; padding: 2px 0; }
+table.data th, table.data td {
+  border: 1px solid var(--rule);
+  padding: 2px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+table.meta th { width: 11em; }
+table.full { width: 100%; }
+
+code, pre, kbd, samp { font-family: "Courier New", Courier, monospace; font-size: 14px; }
+pre { margin: 6px 0 6px 2em; overflow-x: auto; white-space: pre; }
+
+/* Code inside a table cell wraps instead of stretching the table */
+td pre { white-space: pre-wrap; word-break: break-all; margin-left: 0; }
+
+figure { margin: 10px 0; }
+figcaption { font-size: 13px; font-style: italic; }
+
+/* Forms keep the browser's native look */
+input, select, button { font-family: inherit; font-size: 16px; }
+
+/* Footer */
+.site-foot { text-align: center; font-size: 13px; }
+.site-foot p { margin: 4px 0; }
+
+/* ---- Small screens ------------------------------------------------------- */
+@media (max-width: 640px) {
+  .directory { grid-template-columns: 1fr; width: 100%; }
+  .directory li { margin: 0 4px 12px 28px; min-height: 0; }
+  .content, .intro { width: 100%; }
+  .masthead .name .big { font-size: 28px; }
+  pre { margin-left: 0; }
+  table.meta th { width: auto; }
+}
+
+@media print {
+  .skip-link, .crumbs, .site-foot { display: none; }
+  a { color: var(--text); }
+}

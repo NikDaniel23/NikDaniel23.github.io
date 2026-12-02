@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home SOC Lab with Wazuh — Project — NIK DANIEL</title>
+<meta name="description" content="Project: a virtual SOC lab with a SIEM, monitored endpoints and an attacker machine.">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Main Directory</a> &gt; <a href="../research.html#projects">Cybersecurity Projects</a> &gt; Home SOC Lab</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">Home SOC Lab with Wazuh</h1>
+
+<div class="notice"><b>EXAMPLE PROJECT</b><br>Placeholder showing the project format. Replace with your own build details and results.</div>
+
+<div class="table-wrap"><table class="data meta full">
+  <tr><th scope="row">Project name</th><td>Home SOC Lab with Wazuh</td></tr>
+  <tr><th scope="row">Date</th><td>2026-10-20 (example)</td></tr>
+  <tr><th scope="row">Status</th><td>[In progress / Complete]</td></tr>
+  <tr><th scope="row">GitHub repository</th><td>[Add repository link when published]</td></tr>
+</table></div>
+
+<h2>Project Description</h2>
+<p>A small virtual lab that mimics a SOC environment: endpoints send logs to a SIEM, an attacker machine generates suspicious activity, and I practise detecting and investigating it.</p>
+
+<h2>Objectives</h2>
+<ul>
+  <li>Install and configure an open-source SIEM.</li>
+  <li>Collect logs from a Windows and a Linux endpoint.</li>
+  <li>Generate known-bad activity and confirm that alerts fire.</li>
+  <li>Write short investigation notes for each alert, as a Tier 1 analyst would.</li>
+</ul>
+
+<h2>Technologies Used</h2>
+<ul>
+  <li>VirtualBox (host-only network)</li>
+  <li><a href="https://wazuh.com/">Wazuh</a> (SIEM / XDR) on Ubuntu Server</li>
+  <li>Windows 10 VM with the Wazuh agent and Sysmon</li>
+  <li>Ubuntu VM with the Wazuh agent</li>
+  <li>Kali Linux as the attacker</li>
+</ul>
+
+<h2>Implementation</h2>
+<h3>Network diagram</h3>
+<pre>        +---------------- Host-only network 192.168.56.0/24 ----------------+
+        |                                                                     |
+  +-----------+       +-------------+       +-------------+       +-----------+
+  |  Kali     |  ---&gt; |  Windows 10 |       |  Ubuntu     |       |  Wazuh    |
+  |  attacker |  ---&gt; |  + agent    | ----&gt; |  + agent    | ----&gt; |  server   |
+  |  .56.10   |       |  .56.20     |  logs |  .56.30     |  logs |  .56.100  |
+  +-----------+       +-------------+       +-------------+       +-----------+</pre>
+<h3>Steps</h3>
+<ol>
+  <li>Created a host-only network so lab traffic never reaches my home network.</li>
+  <li>Installed the Wazuh server using the official quick-start guide.</li>
+  <li>Installed agents on both endpoints and confirmed they reported as active.</li>
+  <li>Installed Sysmon on Windows for detailed process and network events.</li>
+  <li>From Kali, ran an SSH password-guessing attempt against the Ubuntu VM and an Nmap scan against both endpoints.</li>
+</ol>
+
+<h2>Screenshots</h2>
+<figure>
+  <img src="../../assets/images/screenshot-placeholder.svg" width="480" height="270" alt="Placeholder: replace with a screenshot of the Wazuh dashboard showing SSH brute-force alerts.">
+  <figcaption>Figure 1. SIEM dashboard showing authentication failure alerts.</figcaption>
+</figure>
+
+<h2>Results</h2>
+<ul>
+  <li>[e.g. SSH brute-force attempt raised multiple authentication-failure alerts within one minute.]</li>
+  <li>[e.g. The Nmap scan was / was not detected; notes on why.]</li>
+</ul>
+
+<h2>Lessons Learned</h2>
+<ul>
+  <li>[e.g. Default rules catch noisy attacks; quieter activity needs tuned rules.]</li>
+  <li>[e.g. Time synchronisation across VMs matters when building a timeline.]</li>
+</ul>
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="../research.html#projects">Cybersecurity Projects</a> &nbsp;|&nbsp; <a href="../search.html">Search the Archive</a></p>
+  <p>Page last updated <span data-modified></span></p>
+</footer>
+<script src="../../js/data.js"></script>
+<script src="../../js/main.js"></script>
+</body>
+</html>
