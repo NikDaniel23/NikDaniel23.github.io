@@ -52,14 +52,6 @@ img { max-width: 100%; height: auto; border: 0; }
 .masthead .official { font-size: 16px; margin: 0; }
 .intro { text-align: center; width: 90%; max-width: 46em; margin: 12px auto 4px; }
 .now { text-align: center; font-size: 13px; width: 90%; max-width: 46em; margin: 0 auto 6px; }
-/* Soft pulsing glow on the "Now" line; still glows, without pulsing, for
-   visitors who ask their system for reduced motion. */
-.now { text-shadow: 0 0 6px rgba(255, 0, 0, 0.45); animation: now-glow 2.4s ease-in-out infinite; }
-@keyframes now-glow {
-  0%, 100% { text-shadow: 0 0 3px rgba(255, 0, 0, 0.3); }
-  50%      { text-shadow: 0 0 8px rgba(255, 0, 0, 0.75), 0 0 16px rgba(255, 0, 0, 0.35); }
-}
-@media (prefers-reduced-motion: reduce) { .now { animation: none; } }
 
 /* ---- Home page directory (two centred columns, one column on phones) ---- */
 .directory {
