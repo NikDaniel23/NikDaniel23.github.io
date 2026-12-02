@@ -120,6 +120,12 @@ input, select, button { font-family: inherit; font-size: 16px; }
 
 /* Footer */
 body > footer { text-align: center; }
+
+/* Home page: push the last rule and footer to the bottom of the window */
+body.home { display: flex; flex-direction: column; min-height: calc(100vh - 16px); }
+body.home > hr { margin-left: 0; margin-right: 0; }
+body.home > hr:last-of-type { margin-top: auto; }
+body.home > * { flex-shrink: 0; }
 .site-foot { text-align: center; font-size: 13px; }
 .site-foot p { margin: 4px 0; }
 
