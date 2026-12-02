@@ -111,6 +111,14 @@
     }
   }
 
+  /* Copyright line: "2026" this year, then "2026-2027" and so on. */
+  function renderCopyright() {
+    var spots = document.querySelectorAll("[data-copyright]");
+    var start = 2026, now = new Date().getFullYear();
+    if (now <= start) return;
+    for (var i = 0; i < spots.length; i++) spots[i].textContent = start + "–" + now;
+  }
+
   function renderModified() {
     var spots = document.querySelectorAll("[data-modified]");
     if (!spots.length) return;
@@ -165,5 +173,6 @@
   renderLists();
   renderUpdated();
   renderModified();
+  renderCopyright();
   runSearch();
 })();
