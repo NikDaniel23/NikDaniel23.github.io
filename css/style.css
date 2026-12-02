@@ -91,6 +91,9 @@ img { max-width: 100%; height: auto; border: 0; }
 .content ul, .content ol { margin: 6px 0; }
 .content li { margin: 2px 0; }
 .entry-list li { margin-bottom: 8px; }
+/* Search page: results centred under the centred search box */
+#search-results { text-align: center; }
+#search-results ol { list-style: none; padding: 0; margin-left: 0; }
 .center { text-align: center; }
 
 /* Red-bordered notice box, after the reference site's announcement box */
