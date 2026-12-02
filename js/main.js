@@ -55,8 +55,11 @@
   function entryItem(e, opts) {
     opts = opts || {};
     var li = document.createElement("li");
-    var a = document.createElement("a");
-    a.href = root + e.url;
+    /* Only site-relative paths become links: no "javascript:", "data:" or
+       "//other-site" URLs, even if one slipped into data.js. */
+    var safe = typeof e.url === "string" && !/^\s*([a-z][a-z0-9+.-]*:|\/\/|\\)/i.test(e.url);
+    var a = document.createElement(safe ? "a" : "span");
+    if (safe) a.href = root + e.url;
     a.textContent = e.title;
     li.appendChild(a);
     if (e.example) li.appendChild(document.createTextNode(" (example)"));
@@ -92,7 +95,7 @@
       } else {
         items.sort(byDateDesc);
       }
-      ul.innerHTML = "";
+      ul.textContent = "";
       if (!items.length) {
         var none = document.createElement("li");
         none.appendChild(text("i", "No entries yet."));
@@ -165,13 +168,15 @@
     if (!form || !out) return;
 
     var params = new URLSearchParams(window.location.search);
-    var q = (params.get("q") || "").trim().slice(0, 100);
+    /* Search input is untrusted. It is capped, stripped of control characters,
+       and only ever written to the page as plain text (textContent / .value). */
+    var q = (params.get("q") || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 100);
     var section = params.get("section") || "";
-    if (!SECTION_NAMES.hasOwnProperty(section)) section = "";
+    if (!Object.prototype.hasOwnProperty.call(SECTION_NAMES, section)) section = "";
     form.elements.q.value = q;
     if (form.elements.section) form.elements.section.value = section;
 
-    var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    var terms = q.toLowerCase().split(/\s+/).filter(Boolean).slice(0, 10);
     var results = archive.filter(function (e) {
       if (section && e.section !== section) return false;
       var hay = [e.title, e.summary, e.category, e.meta, SECTION_NAMES[e.section],
@@ -182,7 +187,7 @@
       return true;
     }).sort(byDateDesc);
 
-    out.innerHTML = "";
+    out.textContent = "";
     var count = results.length + (results.length === 1 ? " document" : " documents");
     var heading = q
       ? count + " found for “" + q + "”" + (section ? " in " + SECTION_NAMES[section] : "") + "."

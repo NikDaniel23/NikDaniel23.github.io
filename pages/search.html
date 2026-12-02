@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="same-origin">
 <title>Search the Archive — NIK DANIEL</title>
 <meta name="description" content="Search writeups, investigations, research notes and learning logs.">
-<link rel="stylesheet" href="../css/style.css?v=20261203j">
+<link rel="stylesheet" href="../css/style.css?v=20261203k">
 </head>
 <body data-root="../">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -23,7 +23,7 @@
 
 <form id="search-form" action="search.html" method="get" role="search" class="center">
   <label for="q">Search for:</label>
-  <input type="search" id="q" name="q" size="28">
+  <input type="search" id="q" name="q" size="28" maxlength="100">
   <label for="section">in</label>
   <select id="section" name="section">
     <option value="">All sections</option>
@@ -51,7 +51,7 @@
   <p>Page last updated <span data-modified></span></p>
   <p class="small">Copyright &copy; <span data-copyright>2026</span> Nik Daniel. All rights reserved.</p>
 </footer>
-<script src="../js/data.js?v=20261203j"></script>
-<script src="../js/main.js?v=20261203j"></script>
+<script src="../js/data.js?v=20261203k"></script>
+<script src="../js/main.js?v=20261203k"></script>
 </body>
 </html>

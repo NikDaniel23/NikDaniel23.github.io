@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="same-origin">
 <title>NIK DANIEL — Cybersecurity Portfolio</title>
 <meta name="description" content="Cybersecurity portfolio of Nik Daniel, cybersecurity student at UniKL: labs, writeups, OSINT, threat intelligence and projects.">
-<link rel="stylesheet" href="css/style.css?v=20261203j">
+<link rel="stylesheet" href="css/style.css?v=20261203k">
 </head>
 <body class="home" data-root="">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -41,7 +41,7 @@
   <p class="label">SEARCH THE ARCHIVE</p>
   <form action="pages/search.html" method="get" role="search">
     <label for="home-q">WRITEUPS, INVESTIGATIONS, NOTES AND LEARNING LOGS:</label><br>
-    <input type="search" id="home-q" name="q" size="28">
+    <input type="search" id="home-q" name="q" size="28" maxlength="100">
     <input type="submit" value="Search">
   </form>
   <p><a href="pages/search.html">COMPLETE ARCHIVE INDEX</a></p>
@@ -57,7 +57,7 @@
   <p class="small">Copyright &copy; <span data-copyright>2026</span> Nik Daniel. All rights reserved.</p>
 </footer>
 
-<script src="js/data.js?v=20261203j"></script>
-<script src="js/main.js?v=20261203j"></script>
+<script src="js/data.js?v=20261203k"></script>
+<script src="js/main.js?v=20261203k"></script>
 </body>
 </html>
