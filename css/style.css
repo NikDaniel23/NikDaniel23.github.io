@@ -52,15 +52,18 @@ img { max-width: 100%; height: auto; border: 0; }
 .masthead .official { font-size: 16px; margin: 0; }
 .intro { text-align: center; width: 90%; max-width: 46em; margin: 12px auto 4px; }
 
-/* ---- Home page directory (one centred column) ---- */
+/* ---- Home page directory (two centred columns, one column on phones) ---- */
 .directory {
   width: 90%;
+  max-width: 46em;
   margin: 16px auto;
   padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   list-style: none;
   text-align: center;
 }
-.directory li { margin: 0 0 14px; }
+.directory li { margin: 0 8px 14px; }
 
 .small { font-size: 11px; }
 .updated { font-size: 11px; }
@@ -122,7 +125,7 @@ body > footer { text-align: center; }
 
 /* ---- Small screens ------------------------------------------------------- */
 @media (max-width: 640px) {
-  .directory { width: 100%; }
+  .directory { width: 100%; grid-template-columns: 1fr; }
   .content, .intro { width: 100%; }
   .masthead .name .big { font-size: 28px; }
   pre { margin-left: 0; }
