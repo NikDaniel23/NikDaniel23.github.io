@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="same-origin">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://nikdaniel23.github.io/pages/security.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nik Daniel — Cybersecurity Portfolio">
+<meta property="og:title" content="How This Site Is Secured — NIK DANIEL">
+<meta property="og:description" content="How Nik Daniel's portfolio is secured, and how to report a security problem.">
+<meta property="og:url" content="https://nikdaniel23.github.io/pages/security.html">
+<meta property="og:image" content="https://nikdaniel23.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nik Daniel — Cybersecurity Portfolio, Cybersecurity Student @ UniKL">
+<meta name="twitter:card" content="summary_large_image">
+<title>How This Site Is Secured — NIK DANIEL</title>
+<meta name="description" content="How Nik Daniel's portfolio is secured, and how to report a security problem.">
+<link rel="stylesheet" href="../css/style.css?v=20261204b">
+</head>
+<body data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="masthead">
+  <p class="name"><span class="big">N</span>IK <span class="big">D</span>ANIEL</p>
+  <p class="sub">Cybersecurity Portfolio</p>
+</header>
+<hr>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Main Directory</a> &gt; How This Site Is Secured</nav>
+
+<main id="main" class="content">
+<h1 class="page-title">How This Site Is Secured</h1>
+
+<p>This site is plain HTML on GitHub Pages. It has no server code, no database and no login, so there is little to attack. These are the protections it does have.</p>
+
+<h2>Connection</h2>
+<ul>
+  <li>HTTPS is enforced by GitHub Pages. Any old <code>http://</code> link inside a page is upgraded to HTTPS by the browser.</li>
+</ul>
+
+<h2>Content Security Policy</h2>
+<p>Every page carries this policy:</p>
+<pre>default-src 'none'; script-src 'self'; style-src 'self';
+img-src 'self' data:; form-action 'self'; base-uri 'none';
+upgrade-insecure-requests;
+require-trusted-types-for 'script'; trusted-types 'none'</pre>
+<ul>
+  <li>Scripts, styles and images load from this site only. No inline scripts, no outside code.</li>
+  <li>No analytics, ads, trackers or cookies. Nothing calls out to another site.</li>
+  <li>Forms can only submit to this site, and the page base address can't be changed.</li>
+  <li>Trusted Types: the browser refuses any script that writes raw HTML into the page. The site writes text only.</li>
+</ul>
+
+<h2>Search</h2>
+<p>The search box and the flag checker are the only places visitors can type. Flag guesses are only hashed and never shown back. Search input is treated as untrusted:</p>
+<ul>
+  <li>Capped at 100 characters and 10 words. Control characters, invisible characters and right-to-left override characters (used to make text read backwards) are removed.</li>
+  <li>Always shown back as plain text, never as HTML, so script tags just appear as text.</li>
+  <li>The section filter only accepts known section names. Anything else is ignored.</li>
+  <li>Result links are built only from site paths, and the final address is checked to still be on this site. <code>javascript:</code>, <code>data:</code>, outside addresses and tricks such as hidden tabs, newlines or backslashes are never turned into links.</li>
+</ul>
+
+<h2>Other Measures</h2>
+<ul>
+  <li><b>Clickjacking guard:</b> if another site loads a page here inside a frame, the page hides itself and breaks out.</li>
+  <li><b>Referrer:</b> outside sites you click through to are not told which page you came from.</li>
+  <li><b>Repository:</b> GitHub secret scanning and push protection are on, so keys or passwords can't be pushed by mistake.</li>
+  <li><b>Flag hunt:</b> the checker stores only SHA-256 hashes of the flags, and progress stays in your browser.</li>
+</ul>
+
+<h2>Known Limits</h2>
+<p>GitHub Pages does not let me set my own HTTP headers. So the policy above is set in a <code>&lt;meta&gt;</code> tag, which can't block framing by itself; that is why the clickjacking guard is in JavaScript.</p>
+
+<h2>Reporting a Problem</h2>
+<p>Found something? Email <a href="mailto:nikdaniel.cyber@gmail.com">nikdaniel.cyber@gmail.com</a> with the page link. Contact details are also in <a href="../.well-known/security.txt">security.txt</a>. Please only test with your own browser; no scanning or load testing.</p>
+</main>
+
+<hr>
+<footer class="site-foot">
+  <p><a href="../index.html">Return to Main Directory</a> &nbsp;|&nbsp; <a href="search.html">Search the Archive</a> &nbsp;|&nbsp; <a href="contact.html">Contact</a></p>
+  <p>Page last updated <span data-modified></span></p>
+  <p class="small">Copyright &copy; <span data-copyright>2026</span> Nik Daniel. All rights reserved.</p>
+</footer>
+<script src="../js/data.js?v=20261204b"></script>
+<script src="../js/main.js?v=20261204b"></script>
+</body>
+</html>

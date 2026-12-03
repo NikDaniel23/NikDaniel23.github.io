@@ -1,0 +1,9 @@
+=== OLD NOTES - DO NOT PUBLISH ===
+
+Note to self: robots.txt does not hide anything. It only asks polite
+robots not to look. Anyone can still open this file.
+
+Flag 3 (base64, decode it):
+TkR7cjBiMHRzX3QwbGRfbTN9
+
+Submit it at /pages/flags.html

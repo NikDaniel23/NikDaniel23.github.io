@@ -51,13 +51,25 @@
     return node;
   }
 
+  /* Only site-relative paths become links: no "javascript:", "data:" or
+     "//other-site" URLs, even if one slipped into data.js. Browsers drop tabs,
+     newlines and control characters and treat "\" like "/" inside URLs, so
+     those are refused outright, then the final address must stay on this site. */
+  function isSafePath(url) {
+    if (typeof url !== "string" || !url) return false;
+    if (/[\u0000- \u007f\\]/.test(url)) return false;
+    if (/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(url)) return false;
+    try {
+      var u = new URL(root + url, window.location.href);
+      return u.origin === window.location.origin && /^https?:$/.test(u.protocol);
+    } catch (err) { return false; }
+  }
+
   /* One list item: linked title, then a small line of details */
   function entryItem(e, opts) {
     opts = opts || {};
     var li = document.createElement("li");
-    /* Only site-relative paths become links: no "javascript:", "data:" or
-       "//other-site" URLs, even if one slipped into data.js. */
-    var safe = typeof e.url === "string" && !/^\s*([a-z][a-z0-9+.-]*:|\/\/|\\)/i.test(e.url);
+    var safe = isSafePath(e.url);
     var a = document.createElement(safe ? "a" : "span");
     if (safe) a.href = root + e.url;
     a.textContent = e.title;
@@ -168,9 +180,13 @@
     if (!form || !out) return;
 
     var params = new URLSearchParams(window.location.search);
-    /* Search input is untrusted. It is capped, stripped of control characters,
-       and only ever written to the page as plain text (textContent / .value). */
-    var q = (params.get("q") || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 100);
+    /* Search input is untrusted. It is capped, stripped of control characters
+       and of invisible / right-to-left override characters (which can make
+       echoed text read backwards), and only ever written to the page as plain
+       text (textContent / .value). */
+    var q = (params.get("q") || "")
+      .replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁩﻿]/g, " ")
+      .replace(/\s+/g, " ").trim().slice(0, 100);
     var section = params.get("section") || "";
     if (!Object.prototype.hasOwnProperty.call(SECTION_NAMES, section)) section = "";
     form.elements.q.value = q;
@@ -206,7 +222,83 @@
     out.appendChild(ol);
   }
 
+  /* ---- Flag hunt (pages/flags.html) --------------------------------------
+     Only SHA-256 hashes of the flags live here, so reading this file does
+     not give them away. */
+  var FLAG_HASHES = [
+    "42b67e69557e769a6b0f2c959d57808e40c339b9e30e688c800ff37987adadcc",
+    "02bfa5272f5bbd9de0d3b9a5ac8b6469e073aca48472554bd0ed166c9412ab54",
+    "471610d4bffb5cb3dc6f2528b6b91900e450acb68cd80cb7a2118cbf26dfa117"
+  ];
+  var FLAG_KEY = "nd-flags";
+
+  function loadFound() {
+    try {
+      var v = JSON.parse(localStorage.getItem(FLAG_KEY) || "[]");
+      return Array.isArray(v) ? v.filter(function (n) { return n === 1 || n === 2 || n === 3; }) : [];
+    } catch (err) { return []; }
+  }
+
+  function saveFound(found) {
+    try { localStorage.setItem(FLAG_KEY, JSON.stringify(found)); } catch (err) { /* private mode */ }
+  }
+
+  function sha256Hex(str) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
+
+  function showFlags(found) {
+    for (var n = 1; n <= 3; n++) {
+      var cell = document.getElementById("flag-status-" + n);
+      if (cell) cell.textContent = found.indexOf(n) !== -1 ? "Found" : "Not yet";
+    }
+    var total = document.getElementById("flag-total");
+    if (total) {
+      total.textContent = found.length === 3
+        ? "All 3 flags found. Well done. Tell me on the Contact page if you liked it."
+        : found.length + " of 3 flags found.";
+    }
+  }
+
+  function runFlags() {
+    var form = document.getElementById("flag-form");
+    var msg = document.getElementById("flag-msg");
+    if (!form || !msg) return;
+    showFlags(loadFound());
+    if (!window.crypto || !crypto.subtle) {
+      msg.textContent = "This browser cannot check flags (needs HTTPS).";
+      return;
+    }
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var guess = String(form.elements.flag.value || "").trim().slice(0, 100);
+      if (!guess) return;
+      sha256Hex(guess).then(function (hex) {
+        var n = FLAG_HASHES.indexOf(hex) + 1;
+        if (!n) { msg.textContent = "Not a flag. Keep looking."; return; }
+        var found = loadFound();
+        if (found.indexOf(n) === -1) found.push(n);
+        saveFound(found);
+        msg.textContent = "Correct! That is flag " + n + ".";
+        form.elements.flag.value = "";
+        showFlags(found);
+      });
+    });
+  }
+
+  /* Hello for people who open the console */
+  if (window.console && console.log) {
+    console.log("%cNIK DANIEL", "font: bold 20px 'Times New Roman'; color: #000080;");
+    console.log("Hi, you opened the console. Flag 2 of 3: ND{c0ns0l3_0p3n3d}\n" +
+      "Last one: what do robots get told not to read?\nSubmit flags at /pages/flags.html");
+  }
+
   renderLists();
+  runFlags();
   renderUpdated();
   renderModified();
   renderCopyright();

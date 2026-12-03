@@ -1,0 +1,76 @@
+========================================================================
+                               NIK DANIEL
+                      Cybersecurity Student @ UniKL
+========================================================================
+
+  E-mail ....... nikdaniel.cyber@gmail.com
+  Location ..... Putrajaya, Malaysia
+  Web .......... https://nikdaniel23.github.io/
+  LinkedIn ..... https://www.linkedin.com/in/nikdaniel23/
+  GitHub ....... https://github.com/NikDaniel23
+  TryHackMe .... https://tryhackme.com/p/daniel.jessim
+
+------------------------------------------------------------------------
+OBJECTIVE
+------------------------------------------------------------------------
+
+  To become a SOC Analyst: start at Tier 1, then move into incident
+  response and threat intelligence.
+
+------------------------------------------------------------------------
+EDUCATION
+------------------------------------------------------------------------
+
+  Oct 2026 - present    Bachelor of Cybersecurity Technology with
+  (expected 2029)       Honours
+                        Universiti Kuala Lumpur Malaysian Institute of
+                        Information Technology (UniKL MIIT)
+
+  Apr 2022 - Oct 2024   Diploma in 3D Modelling and Animation
+                        Multimedia University (MMU)
+                        CGPA 3.14. Dean's List, 4 trimesters.
+
+------------------------------------------------------------------------
+ACTIVITIES
+------------------------------------------------------------------------
+
+  2026                  Registration Committee Member
+                        UniKL Cybersecurity Day Seminar
+
+------------------------------------------------------------------------
+EXPERIENCE
+------------------------------------------------------------------------
+
+  Mar 2026 - Aug 2026   Graphic Designer (MySTEP, contract)
+                        PLANMalaysia (Jabatan Perancangan Bandar dan
+                        Desa), Putrajaya
+                        - Graphics, animations, logos and publications
+                          for print and digital, in government branding.
+                        - Photography support.
+
+  Mar 2025 - Jun 2025   Graphic Designer (MySTEP, contract)
+                        Department of Statistics Malaysia, Putrajaya
+                        - Turned statistical data into infographics.
+                        - Supported delegate coordination for ASEAN
+                          events.
+
+------------------------------------------------------------------------
+SKILLS (all at the learning stage)
+------------------------------------------------------------------------
+
+  Networking ... TCP/IP, DNS, HTTP/HTTPS, common ports
+  Linux ........ command line, file permissions, navigation
+  Security ..... fundamentals, OWASP Top 10, SQL injection, XSS
+  SOC .......... log analysis, SIEM basics, incident response basics
+  Tools ........ Wireshark, Nmap, Burp Suite, Ollama
+
+------------------------------------------------------------------------
+TRAINING
+------------------------------------------------------------------------
+
+  TryHackMe .... https://tryhackme.com/p/daniel.jessim
+  Hack The Box . https://profile.hackthebox.com/profile/01a16ca9-3ffb-73cc-9132-359a95632278
+
+------------------------------------------------------------------------
+                   References available upon request.
+========================================================================

@@ -1,0 +1,6 @@
+# Found a security problem on this site? Please tell me privately first.
+Contact: mailto:nikdaniel.cyber@gmail.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en, ms
+Canonical: https://nikdaniel23.github.io/.well-known/security.txt
+Policy: https://nikdaniel23.github.io/pages/security.html
