@@ -1,2 +1,21 @@
+#                    nIIk    nki iIIki  nIIn   iIki
+#                     KNNKn  nk   NNK   nNNn  nkki
+#                     k kNNI ik   KNK   nNNnkKn
+#                     I  iKNNkk   KNK   nNNIKNKi
+#                     k    kNNk   KNK   nNNi kNNI
+#                    iKi     Kk   KNK   kNNk  nNNKn
+#                                                 i
+#
+#    iiiiii                  iii    iii  iiii  iiiiiiii   iiii
+#    kNNninKKn       NI      INNKi   Ki  INNn  iNNKiinII  iNNK
+#    nNNi  iNNI     INNk     nnINNk  k   kNNi   NNI ii i   NNI
+#    nNNi   KNN    I nNNn    ki nNNKik   kNNi   NNKnNn     NNI
+#    nNNi   NNK   kkiiKNNi   ni   INNK   kNNi   NNI ni     NNI     i
+#    kNNn iINI   In    KNNi  kn    iKN   kNNi   NNK   iIi  NNK   iKk
+#    nkknnnn    iki    nkkn ikn      n   nkkn  ikkknnnkk  ikkknnnkk
+#
+#  Hello, robot (or curious human). Nik Daniel, cybersecurity student.
+#  https://nikdaniel23.github.io/
+
 User-agent: *
 Disallow: /old/
