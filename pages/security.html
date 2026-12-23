@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="same-origin">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
@@ -45,13 +45,13 @@
 <h2>Content Security Policy</h2>
 <p>Every page carries this policy:</p>
 <pre>default-src 'none'; script-src 'self'; style-src 'self';
-img-src 'self' data:; form-action 'self'; base-uri 'none';
+img-src 'self'; form-action 'none'; base-uri 'none';
 upgrade-insecure-requests;
 require-trusted-types-for 'script'; trusted-types 'none'</pre>
 <ul>
   <li>Scripts, styles and images load from this site only. No inline scripts, no outside code.</li>
   <li>No analytics, ads, trackers or cookies. Nothing calls out to another site.</li>
-  <li>Forms can only submit to this site, and the page base address can't be changed.</li>
+  <li>Forms are blocked. The three pages with a search box use <code>form-action 'self'</code> instead, so a search can only go to this site. The page base address can't be changed.</li>
   <li>Trusted Types: the browser refuses any script that writes raw HTML into the page. The site writes text only.</li>
 </ul>
 
@@ -73,7 +73,7 @@ require-trusted-types-for 'script'; trusted-types 'none'</pre>
 </ul>
 
 <h2>Known Limits</h2>
-<p>GitHub Pages does not let me set my own HTTP headers. So the policy above is set in a <code>&lt;meta&gt;</code> tag, which can't block framing by itself; that is why the clickjacking guard is in JavaScript.</p>
+<p>GitHub Pages does not let me set my own HTTP headers. So the policy above is set in a <code>&lt;meta&gt;</code> tag, which can't block framing by itself; that is why the clickjacking guard is in JavaScript. A site that frames a page with scripts turned off can still get past the guard. There is no login or account here to trick anyone into using.</p>
 
 <h2>Reporting a Problem</h2>
 <p>Found something? Email <a href="mailto:nikdaniel.cyber@gmail.com">nikdaniel.cyber@gmail.com</a> with the page link. Contact details are also in <a href="../.well-known/security.txt">security.txt</a>. Please only test with your own browser; no scanning or load testing.</p>

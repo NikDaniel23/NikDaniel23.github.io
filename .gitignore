@@ -1,0 +1,23 @@
+# Everything in this repo is public. Keep private files out of it.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+id_rsa*
+id_ed25519*
+credentials*
+secrets*
+.claude/
+.vscode/
+.idea/
+*.log
+*.bak
+*.zip
+*.pcap
+*.pcapng
+Thumbs.db
+desktop.ini
+.DS_Store
